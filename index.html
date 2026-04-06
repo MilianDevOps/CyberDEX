@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#0a0a0f">
-    <meta name="description" content="CyberDEX - A cyberpunk exploration game built on Canto">
+    <meta name="theme-color" content="#171a21">
+    <meta name="description" content="CyberDEX - A digital adventure inspired by Age of Rust. Explore the neon underground.">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>CyberDEX</title>
@@ -16,175 +16,580 @@
   </head>
   <body>
 
-    <!-- ======== SPLASH SCREEN ======== -->
-    <div id="splash-screen">
-      <div class="splash-grid"></div>
-      <div class="splash-vignette"></div>
-      <div class="corner-decor tl"></div>
-      <div class="corner-decor tr"></div>
-      <div class="corner-decor bl"></div>
-      <div class="corner-decor br"></div>
-
-      <div class="splash-logo">CYBER<span class="dex">DEX</span></div>
-      <div class="splash-subtitle">INITIALIZING SYSTEM...</div>
-      <p class="splash-tagline">// EXPLORE THE NEON UNDERGROUND //</p>
-      <button class="splash-enter" id="enter-btn" onclick="enterGame()">JACK IN</button>
+    <!-- ============ TOP BAR ============ -->
+    <div class="launcher-topbar">
+      <div class="topbar-brand">
+        <div class="topbar-logo">CYBERDEX</div>
+      </div>
+      <nav class="topbar-nav">
+        <a class="active" onclick="showView('library')">Library</a>
+        <a onclick="showView('library')">Store</a>
+        <a onclick="showView('library')">Community</a>
+        <a onclick="showView('library')">News</a>
+      </nav>
+      <div class="topbar-actions">
+        <div class="topbar-user">
+          <div class="user-avatar">P</div>
+          <span class="user-name">Player</span>
+          <div class="user-status"></div>
+        </div>
+        <button class="topbar-btn" onclick="toggleFullscreen()" title="Fullscreen">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+        </button>
+      </div>
     </div>
 
-    <!-- ======== CRT OVERLAY ======== -->
-    <div id="crt-overlay">
-      <div class="scanline-sweep"></div>
+    <!-- ============ SIDEBAR ============ -->
+    <div class="launcher-sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Navigation</div>
+        <div class="sidebar-item active" onclick="showView('library')">
+          <div class="sidebar-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z"/></svg>
+          </div>
+          Library
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          Achievements
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </div>
+          Friends
+        </div>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">My Games</div>
+      </div>
+
+      <div class="library-list">
+        <div class="library-game active">
+          <div class="library-game-icon">CD</div>
+          <div class="library-game-name">CyberDEX</div>
+          <div class="library-game-status installed"></div>
+        </div>
+        <div class="library-game">
+          <div class="library-game-icon" style="color: var(--neon-magenta);">AR</div>
+          <div class="library-game-name" style="color: var(--steam-text-dim);">Age of Rust (Tribute)</div>
+          <div class="library-game-status update"></div>
+        </div>
+        <div class="library-game">
+          <div class="library-game-icon" style="color: var(--steam-text-dim);">NR</div>
+          <div class="library-game-name" style="color: var(--steam-text-dim);">Neon Runner</div>
+        </div>
+        <div class="library-game">
+          <div class="library-game-icon" style="color: var(--steam-text-dim);">VX</div>
+          <div class="library-game-name" style="color: var(--steam-text-dim);">Vortex Protocol</div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-storage">
+          <span>Storage: 2.1 GB / 6.2 GB</span>
+          <div class="storage-bar">
+            <div class="storage-bar-fill"></div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- ======== GLITCH OVERLAY ======== -->
-    <div id="glitch-overlay"></div>
+    <!-- ============ MAIN CONTENT ============ -->
+    <div class="launcher-main" id="launcher-main">
 
-    <!-- ======== HUD OVERLAY ======== -->
-    <div id="hud-overlay">
-      <!-- Top Bar -->
-      <div class="hud-top-bar">
-        <div class="hud-title">CYBERDEX v1.0</div>
-        <div class="hud-controls">
-          <button class="hud-btn" id="btn-crt" onclick="toggleCRT()" title="CRT Filter">
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-fade"></div>
+        <div class="hero-content">
+          <div class="hero-badge">
+            <div class="hero-badge-dot"></div>
+            Digital Adventure &bull; Cyberpunk Exploration
+          </div>
+          <h1 class="hero-title"><span class="cyber">CYBER</span><span class="dex">DEX</span></h1>
+          <p class="hero-subtitle">
+            A digital adventure inspired by Age of Rust. Explore the neon underground, hack floppy disks,
+            discover hidden graffiti, and collect currency across a cyberpunk frontier built on Canto.
+          </p>
+          <div class="hero-tags">
+            <span class="hero-tag">Exploration</span>
+            <span class="hero-tag">Cyberpunk</span>
+            <span class="hero-tag">Digital Adventure</span>
+            <span class="hero-tag">Puzzle</span>
+            <span class="hero-tag">Canto</span>
+            <span class="hero-tag">Web3</span>
+          </div>
+          <div class="hero-actions">
+            <button class="btn-play" id="btn-play" onclick="launchGame()">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              Play
+            </button>
+            <button class="btn-secondary" onclick="switchTab('screenshots')">Screenshots</button>
+            <button class="btn-secondary" onclick="switchTab('achievements')">Achievements</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Grid -->
+      <div class="content-grid">
+
+        <!-- Detail Panel -->
+        <div class="detail-panel">
+          <div class="detail-tabs">
+            <button class="detail-tab active" data-tab="about" onclick="switchTab('about')">About</button>
+            <button class="detail-tab" data-tab="screenshots" onclick="switchTab('screenshots')">Media</button>
+            <button class="detail-tab" data-tab="achievements" onclick="switchTab('achievements')">Achievements</button>
+            <button class="detail-tab" data-tab="changelog" onclick="switchTab('changelog')">Changelog</button>
+          </div>
+
+          <!-- About Tab -->
+          <div class="tab-content active" id="tab-about">
+            <p class="about-text">
+              <strong>CyberDEX</strong> is a love letter to <strong>Age of Rust</strong> and the golden era of
+              blockchain gaming &mdash; a digital adventure set in a neon-soaked underground world. You are a
+              data runner navigating the grid, a decaying digital frontier where every floppy disk holds
+              secrets, every wall tells a story, and every corridor hides something worth finding.
+            </p>
+            <p class="about-text">
+              Inspired by the puzzle-driven, exploration-heavy gameplay of Age of Rust, CyberDEX blends
+              retro aesthetics with modern web technology. Hack terminals, decode graffiti messages left
+              by previous runners, collect digital currency, and uncover the truth about who built
+              this place &mdash; and why they abandoned it.
+            </p>
+
+            <div class="feature-grid">
+              <div class="feature-card">
+                <div class="feature-icon">&#128190;</div>
+                <div class="feature-title">Floppy Disk Hacking</div>
+                <div class="feature-desc">Find and interact with floppy disks scattered throughout the world. Each one holds data fragments and secrets.</div>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">&#127912;</div>
+                <div class="feature-title">Graffiti Lore</div>
+                <div class="feature-desc">Discover cryptic messages and street art left behind by previous runners. Piece together the story of the grid.</div>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">&#128176;</div>
+                <div class="feature-title">Digital Currency</div>
+                <div class="feature-desc">Collect and accumulate currency as you explore. Trade, unlock doors, and upgrade your capabilities.</div>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">&#127758;</div>
+                <div class="feature-title">Neon Underground</div>
+                <div class="feature-desc">Explore a handcrafted cyberpunk environment built on the Canto ecosystem with immersive 3D environments.</div>
+              </div>
+            </div>
+
+            <p class="about-text" style="margin-top: 8px;">
+              <strong>Age of Rust Legacy:</strong> Just as Age of Rust pioneered blockchain-integrated puzzle
+              adventures with its dark, atmospheric sci-fi world, CyberDEX carries that torch into a
+              cyberpunk setting. Where Age of Rust explored abandoned space stations and alien ruins, CyberDEX
+              dives into the digital underground &mdash; but the spirit of discovery, puzzle-solving, and
+              hidden rewards remains the same.
+            </p>
+          </div>
+
+          <!-- Screenshots Tab -->
+          <div class="tab-content" id="tab-screenshots">
+            <div class="screenshots-grid">
+              <div class="screenshot-card">
+                <div class="screenshot-placeholder">
+                  <div style="font-size: 2rem; margin-bottom: 8px;">&#127747;</div>
+                  Neon Corridor
+                </div>
+                <div class="screenshot-label">Environment</div>
+              </div>
+              <div class="screenshot-card">
+                <div class="screenshot-placeholder">
+                  <div style="font-size: 2rem; margin-bottom: 8px;">&#128190;</div>
+                  Floppy Disk Terminal
+                </div>
+                <div class="screenshot-label">Gameplay</div>
+              </div>
+              <div class="screenshot-card">
+                <div class="screenshot-placeholder">
+                  <div style="font-size: 2rem; margin-bottom: 8px;">&#127912;</div>
+                  Street Art District
+                </div>
+                <div class="screenshot-label">Exploration</div>
+              </div>
+              <div class="screenshot-card">
+                <div class="screenshot-placeholder">
+                  <div style="font-size: 2rem; margin-bottom: 8px;">&#128161;</div>
+                  The Grid Core
+                </div>
+                <div class="screenshot-label">Discovery</div>
+              </div>
+              <div class="screenshot-card">
+                <div class="screenshot-placeholder">
+                  <div style="font-size: 2rem; margin-bottom: 8px;">&#127763;</div>
+                  Night Market
+                </div>
+                <div class="screenshot-label">World</div>
+              </div>
+              <div class="screenshot-card">
+                <div class="screenshot-placeholder">
+                  <div style="font-size: 2rem; margin-bottom: 8px;">&#128187;</div>
+                  Hack Interface
+                </div>
+                <div class="screenshot-label">UI</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Achievements Tab -->
+          <div class="tab-content" id="tab-achievements">
+            <div class="achievements-header">
+              <div class="achievements-progress-text"><span>4</span> / 12 achievements unlocked</div>
+            </div>
+            <div class="achievements-bar">
+              <div class="achievements-bar-fill" style="width: 33%;"></div>
+            </div>
+            <div class="achievement-list">
+              <div class="achievement-item">
+                <div class="achievement-icon unlocked">&#128190;</div>
+                <div class="achievement-info">
+                  <div class="achievement-name">First Boot</div>
+                  <div class="achievement-desc">Launch CyberDEX for the first time</div>
+                </div>
+                <div class="achievement-rarity"><span>89%</span>of players</div>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-icon unlocked">&#128270;</div>
+                <div class="achievement-info">
+                  <div class="achievement-name">Data Runner</div>
+                  <div class="achievement-desc">Find your first floppy disk</div>
+                </div>
+                <div class="achievement-rarity"><span>72%</span>of players</div>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-icon unlocked">&#127912;</div>
+                <div class="achievement-info">
+                  <div class="achievement-name">Wall Reader</div>
+                  <div class="achievement-desc">Discover 5 graffiti messages</div>
+                </div>
+                <div class="achievement-rarity"><span>45%</span>of players</div>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-icon unlocked">&#128176;</div>
+                <div class="achievement-info">
+                  <div class="achievement-name">First Score</div>
+                  <div class="achievement-desc">Collect 100 digital currency</div>
+                </div>
+                <div class="achievement-rarity"><span>61%</span>of players</div>
+              </div>
+              <div class="achievement-item locked">
+                <div class="achievement-icon locked-icon">&#128274;</div>
+                <div class="achievement-info">
+                  <div class="achievement-name">Grid Walker</div>
+                  <div class="achievement-desc">Explore every corridor in Level 1</div>
+                </div>
+                <div class="achievement-rarity"><span>28%</span>of players</div>
+              </div>
+              <div class="achievement-item locked">
+                <div class="achievement-icon locked-icon">&#128274;</div>
+                <div class="achievement-info">
+                  <div class="achievement-name">Rust Legacy</div>
+                  <div class="achievement-desc">Find the hidden Age of Rust tribute room</div>
+                </div>
+                <div class="achievement-rarity"><span>12%</span>of players</div>
+              </div>
+              <div class="achievement-item locked">
+                <div class="achievement-icon locked-icon">&#128274;</div>
+                <div class="achievement-info">
+                  <div class="achievement-name">Master Hacker</div>
+                  <div class="achievement-desc">Decrypt all floppy disks</div>
+                </div>
+                <div class="achievement-rarity"><span>8%</span>of players</div>
+              </div>
+              <div class="achievement-item locked">
+                <div class="achievement-icon locked-icon">&#128274;</div>
+                <div class="achievement-info">
+                  <div class="achievement-name">Canto Whale</div>
+                  <div class="achievement-desc">Accumulate 10,000 digital currency</div>
+                </div>
+                <div class="achievement-rarity"><span>5%</span>of players</div>
+              </div>
+              <div class="achievement-item locked">
+                <div class="achievement-icon locked-icon">&#128274;</div>
+                <div class="achievement-info">
+                  <div class="achievement-name">Ghost in the Machine</div>
+                  <div class="achievement-desc">Complete the game without being detected</div>
+                </div>
+                <div class="achievement-rarity"><span>3%</span>of players</div>
+              </div>
+              <div class="achievement-item locked">
+                <div class="achievement-icon locked-icon">&#128274;</div>
+                <div class="achievement-info">
+                  <div class="achievement-name">Digital Archaeologist</div>
+                  <div class="achievement-desc">Uncover the truth about the grid's creators</div>
+                </div>
+                <div class="achievement-rarity"><span>2%</span>of players</div>
+              </div>
+              <div class="achievement-item locked">
+                <div class="achievement-icon locked-icon">&#128274;</div>
+                <div class="achievement-info">
+                  <div class="achievement-name">The Architect</div>
+                  <div class="achievement-desc">???</div>
+                </div>
+                <div class="achievement-rarity"><span>0.5%</span>of players</div>
+              </div>
+              <div class="achievement-item locked">
+                <div class="achievement-icon locked-icon">&#128274;</div>
+                <div class="achievement-info">
+                  <div class="achievement-name">Age of Rust Reborn</div>
+                  <div class="achievement-desc">???</div>
+                </div>
+                <div class="achievement-rarity"><span>0.1%</span>of players</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Changelog Tab -->
+          <div class="tab-content" id="tab-changelog">
+            <div class="news-list">
+              <div class="news-item">
+                <div class="news-date">Feb 4, 2023</div>
+                <div class="news-title">Graffiti System Overhaul</div>
+                <div class="news-excerpt">Adjusted graffiti placement across all environments. Removed some floor graffiti for visual clarity. New wall art pieces added to corridor sections.</div>
+                <div class="news-tag">Update</div>
+              </div>
+              <div class="news-item">
+                <div class="news-date">Feb 3, 2023</div>
+                <div class="news-title">Audio Fix &amp; Polish</div>
+                <div class="news-excerpt">Fixed a bug where background audio would not play on initial load. Ambient soundscape now properly initializes on game start.</div>
+                <div class="news-tag">Bug Fix</div>
+              </div>
+              <div class="news-item">
+                <div class="news-date">Feb 2, 2023</div>
+                <div class="news-title">Floppy Disk Interactions V2</div>
+                <div class="news-excerpt">Major expansion of floppy disk mechanics. New interaction types, improved collision detection, and enhanced pickup feedback. Multiple new disk locations added.</div>
+                <div class="news-tag">Feature</div>
+              </div>
+              <div class="news-item">
+                <div class="news-date">Feb 1, 2023</div>
+                <div class="news-title">Economy System &amp; Character Updates</div>
+                <div class="news-excerpt">Introduced the digital currency system. Added Milady and Lonk characters to the world. New interactive objects and environmental details.</div>
+                <div class="news-tag">Feature</div>
+              </div>
+              <div class="news-item">
+                <div class="news-date">Jan 31, 2023</div>
+                <div class="news-title">CyberDEX Initial Build</div>
+                <div class="news-excerpt">First WebGL build of CyberDEX deployed. Core movement, environment, and interaction systems online. Welcome to the grid.</div>
+                <div class="news-tag">Release</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side Panel -->
+        <div class="side-panel">
+
+          <!-- Game Info -->
+          <div class="side-section">
+            <div class="side-section-title">Game Details</div>
+            <div class="game-meta">
+              <div class="meta-row">
+                <span class="meta-label">Developer</span>
+                <span class="meta-value">MilianDevOps</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Version</span>
+                <span class="meta-value">1.0.0</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Platform</span>
+                <span class="meta-value">WebGL / WASM</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Engine</span>
+                <span class="meta-value">Unity</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Network</span>
+                <span class="meta-value highlight">Canto</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Status</span>
+                <span class="meta-value" style="color: var(--steam-green-bright);">Installed</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Size</span>
+                <span class="meta-value">~51 MB</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Inspired By</span>
+                <span class="meta-value highlight">Age of Rust</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- News -->
+          <div class="side-section">
+            <div class="side-section-title">Latest News</div>
+            <div class="news-list">
+              <div class="news-item">
+                <div class="news-date">Update</div>
+                <div class="news-title">Steam-Style Launcher Live</div>
+                <div class="news-excerpt">CyberDEX now features a full game launcher experience with library management, achievements, and game details.</div>
+              </div>
+              <div class="news-item">
+                <div class="news-date">Community</div>
+                <div class="news-title">Age of Rust Tribute</div>
+                <div class="news-excerpt">CyberDEX pays homage to Age of Rust's pioneering spirit in blockchain gaming. The adventure continues in the neon underground.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Friends -->
+          <div class="side-section">
+            <div class="side-section-title">Friends Playing</div>
+            <div class="friends-list">
+              <div class="friend-item">
+                <div class="friend-avatar online">N</div>
+                <div class="friend-info">
+                  <div class="friend-name">NeonRunner_42</div>
+                  <div class="friend-status online">In Game &mdash; CyberDEX</div>
+                </div>
+              </div>
+              <div class="friend-item">
+                <div class="friend-avatar online">R</div>
+                <div class="friend-info">
+                  <div class="friend-name">RustWalker</div>
+                  <div class="friend-status online">Online</div>
+                </div>
+              </div>
+              <div class="friend-item">
+                <div class="friend-avatar offline">G</div>
+                <div class="friend-info">
+                  <div class="friend-name">GridPhantom</div>
+                  <div class="friend-status offline">Last online 3h ago</div>
+                </div>
+              </div>
+              <div class="friend-item">
+                <div class="friend-avatar offline">C</div>
+                <div class="friend-info">
+                  <div class="friend-name">CantoMaxi</div>
+                  <div class="friend-status offline">Last online 1d ago</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- System Requirements -->
+          <div class="side-section">
+            <div class="side-section-title">System Requirements</div>
+            <div class="sys-req">
+              <div class="sys-req-row">
+                <span class="sys-req-label">Browser</span>
+                <span class="sys-req-value">Chrome 90+, Firefox 88+, Edge 90+</span>
+              </div>
+              <div class="sys-req-row">
+                <span class="sys-req-label">GPU</span>
+                <span class="sys-req-value">WebGL 2.0 compatible</span>
+              </div>
+              <div class="sys-req-row">
+                <span class="sys-req-label">RAM</span>
+                <span class="sys-req-value">4 GB minimum</span>
+              </div>
+              <div class="sys-req-row">
+                <span class="sys-req-label">Network</span>
+                <span class="sys-req-value">Broadband (initial load)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ GAME VIEW (fullscreen game) ============ -->
+    <div id="game-view">
+      <!-- Game Top Bar (shows on hover) -->
+      <div class="game-topbar">
+        <div class="game-topbar-title">CYBERDEX</div>
+        <div class="game-topbar-fps" id="fps-counter">-- FPS</div>
+        <div class="game-topbar-controls">
+          <button class="game-ctrl-btn" id="btn-crt" onclick="toggleCRT()" title="CRT Filter">
             <svg viewBox="0 0 24 24"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z"/></svg>
           </button>
-          <button class="hud-btn" id="btn-sound" onclick="toggleSound()" title="Sound">
+          <button class="game-ctrl-btn" id="btn-sound" onclick="toggleSound()" title="Sound">
             <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
           </button>
-          <button class="hud-btn" id="btn-fullscreen" onclick="toggleFullscreen()" title="Fullscreen">
+          <button class="game-ctrl-btn" onclick="toggleFullscreen()" title="Fullscreen">
             <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
           </button>
-          <button class="hud-btn" id="btn-info" onclick="toggleInfo()" title="Info">
-            <svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+          <button class="game-ctrl-btn" onclick="exitGame()" title="Back to Launcher" style="color: #ff6666;">
+            <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
           </button>
         </div>
       </div>
 
-      <!-- HUD corner brackets -->
-      <div class="hud-corner tl">
-        <svg viewBox="0 0 30 30"><path d="M0 15 L0 0 L15 0" stroke="#00f0ff" stroke-width="1" fill="none" opacity="0.4"/></svg>
-      </div>
-      <div class="hud-corner tr">
-        <svg viewBox="0 0 30 30"><path d="M0 15 L0 0 L15 0" stroke="#00f0ff" stroke-width="1" fill="none" opacity="0.4"/></svg>
-      </div>
-      <div class="hud-corner bl">
-        <svg viewBox="0 0 30 30"><path d="M0 15 L0 0 L15 0" stroke="#00f0ff" stroke-width="1" fill="none" opacity="0.4"/></svg>
-      </div>
-      <div class="hud-corner br">
-        <svg viewBox="0 0 30 30"><path d="M0 15 L0 0 L15 0" stroke="#00f0ff" stroke-width="1" fill="none" opacity="0.4"/></svg>
+      <!-- CRT Overlay -->
+      <div id="crt-overlay">
+        <div class="scanline-sweep"></div>
       </div>
 
-      <!-- Bottom Bar -->
-      <div class="hud-bottom-bar">
-        <div class="hud-fps" id="fps-counter">-- FPS</div>
-        <div class="hud-clock" id="hud-clock">00:00:00</div>
-      </div>
-    </div>
-
-    <!-- ======== INFO PANEL ======== -->
-    <div id="info-panel">
-      <button class="info-close" onclick="toggleInfo()">&times;</button>
-      <div class="info-header">SYSTEM INFO</div>
-
-      <div class="info-section">
-        <h3>Controls</h3>
-        <p>
-          <span class="info-key">W</span><span class="info-key">A</span><span class="info-key">S</span><span class="info-key">D</span> Move<br>
-          <span class="info-key">Mouse</span> Look around<br>
-          <span class="info-key">E</span> Interact<br>
-          <span class="info-key">Space</span> Jump<br>
-          <span class="info-key">Esc</span> Release cursor
-        </p>
-      </div>
-
-      <div class="info-section">
-        <h3>About</h3>
-        <p>CyberDEX is a cyberpunk exploration experience. Navigate the neon underground, interact with floppy disks, discover hidden graffiti, and collect currency as you explore the digital frontier.</p>
-      </div>
-
-      <div class="info-section">
-        <h3>HUD Controls</h3>
-        <p>
-          <span class="info-key">CRT</span> Toggle retro scanline filter<br>
-          <span class="info-key">&#9834;</span> Toggle ambient audio<br>
-          <span class="info-key">&#x26F6;</span> Toggle fullscreen<br>
-          <span class="info-key">i</span> This panel
-        </p>
-      </div>
-
-      <div class="info-section">
-        <h3>Build</h3>
-        <p>
-          Version 1.0 &mdash; Canto CyberDEX<br>
-          WebGL / WASM Runtime<br>
-          <span style="color: #39ff14;">&#9679;</span> All systems operational
-        </p>
-      </div>
-    </div>
-
-    <!-- ======== MOBILE D-PAD ======== -->
-    <div id="mobile-controls">
-      <div class="mobile-dpad">
-        <button class="mobile-btn" data-key="w">&uarr;</button>
-        <button class="mobile-btn" data-key="a">&larr;</button>
-        <button class="mobile-btn" data-key="d">&rarr;</button>
-        <button class="mobile-btn" data-key="s">&darr;</button>
-      </div>
-    </div>
-
-    <!-- ======== UNITY CONTAINER ======== -->
-    <div id="unity-container">
-      <canvas id="unity-canvas" tabindex="-1"></canvas>
-      <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
-        <div class="loading-title">LOADING CYBERDEX</div>
-        <div id="unity-progress-bar-empty">
-          <div id="unity-progress-bar-full"></div>
+      <!-- Unity Container -->
+      <div id="unity-container">
+        <canvas id="unity-canvas" tabindex="-1"></canvas>
+        <div id="unity-loading-bar">
+          <div id="unity-logo"></div>
+          <div class="loading-title">LOADING CYBERDEX</div>
+          <div id="unity-progress-bar-empty">
+            <div id="unity-progress-bar-full"></div>
+          </div>
+          <div class="loading-percent" id="loading-percent">0%</div>
+          <div class="loading-status" id="loading-status">Initializing runtime...</div>
         </div>
-        <div class="loading-percent" id="loading-percent">0%</div>
-        <div class="loading-status" id="loading-status">Initializing runtime...</div>
+        <div id="unity-warning"> </div>
       </div>
-      <div id="unity-warning"> </div>
     </div>
 
     <script>
     // =============================================
-    //  CYBERDEX GAME SHELL
+    //  CYBERDEX LAUNCHER
     // =============================================
 
     // --- State ---
-    let gameStarted = false;
+    let gameLoaded = false;
+    let gamePlaying = false;
     let crtEnabled = false;
     let soundEnabled = true;
-    let infoPanelOpen = false;
     let unityInstance = null;
 
-    // --- DOM refs ---
-    const splashScreen = document.getElementById('splash-screen');
-    const container = document.getElementById('unity-container');
+    // --- DOM Refs ---
+    const gameView = document.getElementById('game-view');
     const canvas = document.getElementById('unity-canvas');
     const loadingBar = document.getElementById('unity-loading-bar');
     const progressBarFull = document.getElementById('unity-progress-bar-full');
     const loadingPercent = document.getElementById('loading-percent');
     const loadingStatus = document.getElementById('loading-status');
     const warningBanner = document.getElementById('unity-warning');
-    const hudOverlay = document.getElementById('hud-overlay');
     const crtOverlay = document.getElementById('crt-overlay');
-    const infoPanel = document.getElementById('info-panel');
+    const btnPlay = document.getElementById('btn-play');
 
-    // --- Splash Screen Particles ---
-    (function createParticles() {
-      const splash = document.getElementById('splash-screen');
-      for (let i = 0; i < 20; i++) {
-        const p = document.createElement('div');
-        p.className = 'particle';
-        p.style.left = Math.random() * 100 + '%';
-        p.style.top = 50 + Math.random() * 50 + '%';
-        p.style.animationDelay = Math.random() * 4 + 's';
-        p.style.animationDuration = 3 + Math.random() * 3 + 's';
-        splash.appendChild(p);
-      }
-    })();
+    // --- Tab Switching ---
+    function switchTab(tabName) {
+      document.querySelectorAll('.detail-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      const tab = document.querySelector(`.detail-tab[data-tab="${tabName}"]`);
+      const content = document.getElementById('tab-' + tabName);
+      if (tab) tab.classList.add('active');
+      if (content) content.classList.add('active');
+    }
+
+    // --- View Switching ---
+    function showView(view) {
+      document.querySelectorAll('.topbar-nav a').forEach(a => a.classList.remove('active'));
+      event.target.classList.add('active');
+    }
 
     // --- Unity Warning Banner ---
     function unityShowBanner(msg, type) {
@@ -195,10 +600,10 @@
       div.innerHTML = msg;
       warningBanner.appendChild(div);
       if (type === 'error') {
-        div.style.cssText = 'background: rgba(255,0,80,0.2); border-left: 3px solid #ff0050; padding: 8px 12px; margin: 4px 0; color: #ff6688;';
+        div.style.cssText = 'background: rgba(255,0,80,0.15); border-left: 3px solid #ff0050; padding: 8px 12px; margin: 4px 0; color: #ff6688;';
       } else {
         if (type === 'warning') {
-          div.style.cssText = 'background: rgba(255,230,0,0.1); border-left: 3px solid #ffe600; padding: 8px 12px; margin: 4px 0; color: #ffe600;';
+          div.style.cssText = 'background: rgba(255,230,0,0.08); border-left: 3px solid #ffe600; padding: 8px 12px; margin: 4px 0; color: #ffe600;';
         }
         setTimeout(() => {
           warningBanner.removeChild(div);
@@ -208,16 +613,16 @@
       updateBannerVisibility();
     }
 
-    // --- Loading status messages ---
+    // --- Loading Status Messages ---
     const statusMessages = [
-      'Initializing runtime...',
-      'Loading assets...',
+      'Initializing WASM runtime...',
+      'Loading game assets...',
       'Compiling shaders...',
-      'Building world...',
-      'Connecting to the grid...',
-      'Decrypting environment...',
-      'Rendering neon...',
-      'Almost there...',
+      'Building the grid...',
+      'Connecting to Canto network...',
+      'Decrypting environment data...',
+      'Rendering neon surfaces...',
+      'Entering the underground...',
     ];
 
     function updateLoadingStatus(progress) {
@@ -225,18 +630,32 @@
       loadingStatus.textContent = statusMessages[idx];
     }
 
-    // --- Enter Game (from splash) ---
-    function enterGame() {
-      if (gameStarted) return;
-      gameStarted = true;
+    // --- Launch Game ---
+    function launchGame() {
+      if (gamePlaying) {
+        gameView.classList.add('active');
+        canvas.focus();
+        return;
+      }
 
-      // Hide splash
-      splashScreen.classList.add('hidden');
+      // Update button
+      btnPlay.classList.add('loading');
+      btnPlay.innerHTML = '<svg viewBox="0 0 24 24" style="animation: spin 1s linear infinite;"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg> Loading...';
 
-      // Show loading bar
+      // Show game view
+      gameView.classList.add('active');
       loadingBar.style.display = 'block';
 
-      // Start loading Unity
+      if (gameLoaded && unityInstance) {
+        loadingBar.style.display = 'none';
+        gamePlaying = true;
+        resetPlayButton();
+        canvas.focus();
+        startFPSCounter();
+        return;
+      }
+
+      // Load Unity
       const buildUrl = 'Build';
       const loaderUrl = buildUrl + '/CyberDEX.loader.js';
       const config = {
@@ -244,8 +663,8 @@
         frameworkUrl: buildUrl + '/CyberDEX.framework.js',
         codeUrl: buildUrl + '/CyberDEX.wasm',
         streamingAssetsUrl: 'StreamingAssets',
-        companyName: 'Sample Inc.',
-        productName: 'Canto CyberDEX',
+        companyName: 'MilianDevOps',
+        productName: 'CyberDEX',
         productVersion: '1.0',
         showBanner: unityShowBanner,
       };
@@ -260,25 +679,41 @@
           updateLoadingStatus(progress);
         }).then((instance) => {
           unityInstance = instance;
+          gameLoaded = true;
+          gamePlaying = true;
           loadingBar.style.display = 'none';
-          hudOverlay.classList.add('visible');
-          startHUDSystems();
+          resetPlayButton();
           canvas.focus();
+          startFPSCounter();
         }).catch((message) => {
           unityShowBanner(message, 'error');
+          resetPlayButton();
         });
       };
       document.body.appendChild(script);
     }
 
-    // --- HUD Systems ---
-    function startHUDSystems() {
-      // FPS Counter
+    function resetPlayButton() {
+      btnPlay.classList.remove('loading');
+      btnPlay.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> ' + (gamePlaying ? 'Resume' : 'Play');
+    }
+
+    // --- Exit Game (back to launcher) ---
+    function exitGame() {
+      gameView.classList.remove('active');
+      gamePlaying = false;
+      resetPlayButton();
+      btnPlay.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Resume';
+    }
+
+    // --- FPS Counter ---
+    function startFPSCounter() {
       let frameCount = 0;
       let lastTime = performance.now();
       const fpsEl = document.getElementById('fps-counter');
 
       function updateFPS() {
+        if (!gamePlaying && !gameView.classList.contains('active')) return;
         frameCount++;
         const now = performance.now();
         if (now - lastTime >= 1000) {
@@ -289,15 +724,6 @@
         requestAnimationFrame(updateFPS);
       }
       requestAnimationFrame(updateFPS);
-
-      // Clock
-      const clockEl = document.getElementById('hud-clock');
-      function updateClock() {
-        const now = new Date();
-        clockEl.textContent = now.toLocaleTimeString('en-US', { hour12: false });
-      }
-      updateClock();
-      setInterval(updateClock, 1000);
     }
 
     // --- CRT Toggle ---
@@ -311,10 +737,8 @@
     function toggleSound() {
       soundEnabled = !soundEnabled;
       const btn = document.getElementById('btn-sound');
-      btn.classList.toggle('active', soundEnabled);
 
       if (unityInstance) {
-        // Mute/unmute Unity audio via AudioListener
         if (soundEnabled) {
           unityInstance.SendMessage('AudioManager', 'UnmuteAll');
         } else {
@@ -322,13 +746,12 @@
         }
       }
 
-      // Update icon
       btn.innerHTML = soundEnabled
         ? '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>'
         : '<svg viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>';
     }
 
-    // --- Fullscreen Toggle ---
+    // --- Fullscreen ---
     function toggleFullscreen() {
       if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(() => {});
@@ -337,48 +760,15 @@
       }
     }
 
-    // --- Info Panel Toggle ---
-    function toggleInfo() {
-      infoPanelOpen = !infoPanelOpen;
-      infoPanel.classList.toggle('open', infoPanelOpen);
-      document.getElementById('btn-info').classList.toggle('active', infoPanelOpen);
-    }
-
-    // --- Mobile D-Pad ---
-    (function setupMobileControls() {
-      const buttons = document.querySelectorAll('.mobile-btn[data-key]');
-      buttons.forEach(btn => {
-        const keyCode = btn.dataset.key;
-
-        function sendKey(type) {
-          const event = new KeyboardEvent(type, {
-            key: keyCode,
-            code: 'Key' + keyCode.toUpperCase(),
-            bubbles: true,
-          });
-          canvas.dispatchEvent(event);
-        }
-
-        btn.addEventListener('touchstart', (e) => {
-          e.preventDefault();
-          sendKey('keydown');
-          btn.style.background = 'rgba(0, 240, 255, 0.2)';
-        });
-
-        btn.addEventListener('touchend', (e) => {
-          e.preventDefault();
-          sendKey('keyup');
-          btn.style.background = '';
-        });
-      });
-    })();
-
     // --- Keyboard Shortcuts ---
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && infoPanelOpen) {
-        toggleInfo();
+      if (e.key === 'Escape' && gameView.classList.contains('active')) {
+        exitGame();
       }
     });
+
+    // --- Prevent context menu in game ---
+    canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
     // --- Service Worker ---
     window.addEventListener('load', () => {
@@ -387,8 +777,10 @@
       }
     });
 
-    // --- Prevent context menu in game ---
-    canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+    // --- Spin animation for loading ---
+    const spinStyle = document.createElement('style');
+    spinStyle.textContent = '@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
+    document.head.appendChild(spinStyle);
 
     </script>
   </body>
