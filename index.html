@@ -3,101 +3,393 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a0f">
+    <meta name="description" content="CyberDEX - A cyberpunk exploration game built on Canto">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>CyberDEX</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
     <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="TemplateData/icons/unity-logo-dark.png">
   </head>
   <body>
+
+    <!-- ======== SPLASH SCREEN ======== -->
+    <div id="splash-screen">
+      <div class="splash-grid"></div>
+      <div class="splash-vignette"></div>
+      <div class="corner-decor tl"></div>
+      <div class="corner-decor tr"></div>
+      <div class="corner-decor bl"></div>
+      <div class="corner-decor br"></div>
+
+      <div class="splash-logo">CYBER<span class="dex">DEX</span></div>
+      <div class="splash-subtitle">INITIALIZING SYSTEM...</div>
+      <p class="splash-tagline">// EXPLORE THE NEON UNDERGROUND //</p>
+      <button class="splash-enter" id="enter-btn" onclick="enterGame()">JACK IN</button>
+    </div>
+
+    <!-- ======== CRT OVERLAY ======== -->
+    <div id="crt-overlay">
+      <div class="scanline-sweep"></div>
+    </div>
+
+    <!-- ======== GLITCH OVERLAY ======== -->
+    <div id="glitch-overlay"></div>
+
+    <!-- ======== HUD OVERLAY ======== -->
+    <div id="hud-overlay">
+      <!-- Top Bar -->
+      <div class="hud-top-bar">
+        <div class="hud-title">CYBERDEX v1.0</div>
+        <div class="hud-controls">
+          <button class="hud-btn" id="btn-crt" onclick="toggleCRT()" title="CRT Filter">
+            <svg viewBox="0 0 24 24"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z"/></svg>
+          </button>
+          <button class="hud-btn" id="btn-sound" onclick="toggleSound()" title="Sound">
+            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </button>
+          <button class="hud-btn" id="btn-fullscreen" onclick="toggleFullscreen()" title="Fullscreen">
+            <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+          </button>
+          <button class="hud-btn" id="btn-info" onclick="toggleInfo()" title="Info">
+            <svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- HUD corner brackets -->
+      <div class="hud-corner tl">
+        <svg viewBox="0 0 30 30"><path d="M0 15 L0 0 L15 0" stroke="#00f0ff" stroke-width="1" fill="none" opacity="0.4"/></svg>
+      </div>
+      <div class="hud-corner tr">
+        <svg viewBox="0 0 30 30"><path d="M0 15 L0 0 L15 0" stroke="#00f0ff" stroke-width="1" fill="none" opacity="0.4"/></svg>
+      </div>
+      <div class="hud-corner bl">
+        <svg viewBox="0 0 30 30"><path d="M0 15 L0 0 L15 0" stroke="#00f0ff" stroke-width="1" fill="none" opacity="0.4"/></svg>
+      </div>
+      <div class="hud-corner br">
+        <svg viewBox="0 0 30 30"><path d="M0 15 L0 0 L15 0" stroke="#00f0ff" stroke-width="1" fill="none" opacity="0.4"/></svg>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="hud-bottom-bar">
+        <div class="hud-fps" id="fps-counter">-- FPS</div>
+        <div class="hud-clock" id="hud-clock">00:00:00</div>
+      </div>
+    </div>
+
+    <!-- ======== INFO PANEL ======== -->
+    <div id="info-panel">
+      <button class="info-close" onclick="toggleInfo()">&times;</button>
+      <div class="info-header">SYSTEM INFO</div>
+
+      <div class="info-section">
+        <h3>Controls</h3>
+        <p>
+          <span class="info-key">W</span><span class="info-key">A</span><span class="info-key">S</span><span class="info-key">D</span> Move<br>
+          <span class="info-key">Mouse</span> Look around<br>
+          <span class="info-key">E</span> Interact<br>
+          <span class="info-key">Space</span> Jump<br>
+          <span class="info-key">Esc</span> Release cursor
+        </p>
+      </div>
+
+      <div class="info-section">
+        <h3>About</h3>
+        <p>CyberDEX is a cyberpunk exploration experience. Navigate the neon underground, interact with floppy disks, discover hidden graffiti, and collect currency as you explore the digital frontier.</p>
+      </div>
+
+      <div class="info-section">
+        <h3>HUD Controls</h3>
+        <p>
+          <span class="info-key">CRT</span> Toggle retro scanline filter<br>
+          <span class="info-key">&#9834;</span> Toggle ambient audio<br>
+          <span class="info-key">&#x26F6;</span> Toggle fullscreen<br>
+          <span class="info-key">i</span> This panel
+        </p>
+      </div>
+
+      <div class="info-section">
+        <h3>Build</h3>
+        <p>
+          Version 1.0 &mdash; Canto CyberDEX<br>
+          WebGL / WASM Runtime<br>
+          <span style="color: #39ff14;">&#9679;</span> All systems operational
+        </p>
+      </div>
+    </div>
+
+    <!-- ======== MOBILE D-PAD ======== -->
+    <div id="mobile-controls">
+      <div class="mobile-dpad">
+        <button class="mobile-btn" data-key="w">&uarr;</button>
+        <button class="mobile-btn" data-key="a">&larr;</button>
+        <button class="mobile-btn" data-key="d">&rarr;</button>
+        <button class="mobile-btn" data-key="s">&darr;</button>
+      </div>
+    </div>
+
+    <!-- ======== UNITY CONTAINER ======== -->
     <div id="unity-container">
-      <canvas id="unity-canvas" width=480 height=320></canvas>
+      <canvas id="unity-canvas" tabindex="-1"></canvas>
       <div id="unity-loading-bar">
         <div id="unity-logo"></div>
+        <div class="loading-title">LOADING CYBERDEX</div>
         <div id="unity-progress-bar-empty">
           <div id="unity-progress-bar-full"></div>
         </div>
+        <div class="loading-percent" id="loading-percent">0%</div>
+        <div class="loading-status" id="loading-status">Initializing runtime...</div>
       </div>
       <div id="unity-warning"> </div>
     </div>
+
     <script>
-      window.addEventListener("load", function () {
-        if ("serviceWorker" in navigator) {
-          navigator.serviceWorker.register("ServiceWorker.js");
-        }
-      });
+    // =============================================
+    //  CYBERDEX GAME SHELL
+    // =============================================
 
-      var container = document.querySelector("#unity-container");
-      var canvas = document.querySelector("#unity-canvas");
-      var loadingBar = document.querySelector("#unity-loading-bar");
-      var progressBarFull = document.querySelector("#unity-progress-bar-full");
-      var warningBanner = document.querySelector("#unity-warning");
+    // --- State ---
+    let gameStarted = false;
+    let crtEnabled = false;
+    let soundEnabled = true;
+    let infoPanelOpen = false;
+    let unityInstance = null;
 
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
-      function unityShowBanner(msg, type) {
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-        }
-        var div = document.createElement('div');
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
+    // --- DOM refs ---
+    const splashScreen = document.getElementById('splash-screen');
+    const container = document.getElementById('unity-container');
+    const canvas = document.getElementById('unity-canvas');
+    const loadingBar = document.getElementById('unity-loading-bar');
+    const progressBarFull = document.getElementById('unity-progress-bar-full');
+    const loadingPercent = document.getElementById('loading-percent');
+    const loadingStatus = document.getElementById('loading-status');
+    const warningBanner = document.getElementById('unity-warning');
+    const hudOverlay = document.getElementById('hud-overlay');
+    const crtOverlay = document.getElementById('crt-overlay');
+    const infoPanel = document.getElementById('info-panel');
+
+    // --- Splash Screen Particles ---
+    (function createParticles() {
+      const splash = document.getElementById('splash-screen');
+      for (let i = 0; i < 20; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.top = 50 + Math.random() * 50 + '%';
+        p.style.animationDelay = Math.random() * 4 + 's';
+        p.style.animationDuration = 3 + Math.random() * 3 + 's';
+        splash.appendChild(p);
       }
+    })();
 
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/CyberDEX.loader.js";
-      var config = {
-        dataUrl: buildUrl + "/CyberDEX.data",
-        frameworkUrl: buildUrl + "/CyberDEX.framework.js",
-        codeUrl: buildUrl + "/CyberDEX.wasm",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "Sample Inc.",
-        productName: "Canto CyberDEX",
-        productVersion: "1.0",
+    // --- Unity Warning Banner ---
+    function unityShowBanner(msg, type) {
+      function updateBannerVisibility() {
+        warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+      }
+      const div = document.createElement('div');
+      div.innerHTML = msg;
+      warningBanner.appendChild(div);
+      if (type === 'error') {
+        div.style.cssText = 'background: rgba(255,0,80,0.2); border-left: 3px solid #ff0050; padding: 8px 12px; margin: 4px 0; color: #ff6688;';
+      } else {
+        if (type === 'warning') {
+          div.style.cssText = 'background: rgba(255,230,0,0.1); border-left: 3px solid #ffe600; padding: 8px 12px; margin: 4px 0; color: #ffe600;';
+        }
+        setTimeout(() => {
+          warningBanner.removeChild(div);
+          updateBannerVisibility();
+        }, 5000);
+      }
+      updateBannerVisibility();
+    }
+
+    // --- Loading status messages ---
+    const statusMessages = [
+      'Initializing runtime...',
+      'Loading assets...',
+      'Compiling shaders...',
+      'Building world...',
+      'Connecting to the grid...',
+      'Decrypting environment...',
+      'Rendering neon...',
+      'Almost there...',
+    ];
+
+    function updateLoadingStatus(progress) {
+      const idx = Math.min(Math.floor(progress * statusMessages.length), statusMessages.length - 1);
+      loadingStatus.textContent = statusMessages[idx];
+    }
+
+    // --- Enter Game (from splash) ---
+    function enterGame() {
+      if (gameStarted) return;
+      gameStarted = true;
+
+      // Hide splash
+      splashScreen.classList.add('hidden');
+
+      // Show loading bar
+      loadingBar.style.display = 'block';
+
+      // Start loading Unity
+      const buildUrl = 'Build';
+      const loaderUrl = buildUrl + '/CyberDEX.loader.js';
+      const config = {
+        dataUrl: buildUrl + '/CyberDEX.data',
+        frameworkUrl: buildUrl + '/CyberDEX.framework.js',
+        codeUrl: buildUrl + '/CyberDEX.wasm',
+        streamingAssetsUrl: 'StreamingAssets',
+        companyName: 'Sample Inc.',
+        productName: 'Canto CyberDEX',
+        productVersion: '1.0',
         showBanner: unityShowBanner,
       };
 
-      // By default Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
-
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
-        var meta = document.createElement('meta');
-        meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
-        document.getElementsByTagName('head')[0].appendChild(meta);
-      }
-
-      loadingBar.style.display = "block";
-
-      var script = document.createElement("script");
+      const script = document.createElement('script');
       script.src = loaderUrl;
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
-          progressBarFull.style.width = 100 * progress + "%";
-        }).then((unityInstance) => {
-          loadingBar.style.display = "none";
+          const pct = Math.round(progress * 100);
+          progressBarFull.style.width = pct + '%';
+          loadingPercent.textContent = pct + '%';
+          updateLoadingStatus(progress);
+        }).then((instance) => {
+          unityInstance = instance;
+          loadingBar.style.display = 'none';
+          hudOverlay.classList.add('visible');
+          startHUDSystems();
+          canvas.focus();
         }).catch((message) => {
-          alert(message);
+          unityShowBanner(message, 'error');
         });
       };
       document.body.appendChild(script);
+    }
+
+    // --- HUD Systems ---
+    function startHUDSystems() {
+      // FPS Counter
+      let frameCount = 0;
+      let lastTime = performance.now();
+      const fpsEl = document.getElementById('fps-counter');
+
+      function updateFPS() {
+        frameCount++;
+        const now = performance.now();
+        if (now - lastTime >= 1000) {
+          fpsEl.textContent = frameCount + ' FPS';
+          frameCount = 0;
+          lastTime = now;
+        }
+        requestAnimationFrame(updateFPS);
+      }
+      requestAnimationFrame(updateFPS);
+
+      // Clock
+      const clockEl = document.getElementById('hud-clock');
+      function updateClock() {
+        const now = new Date();
+        clockEl.textContent = now.toLocaleTimeString('en-US', { hour12: false });
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+    }
+
+    // --- CRT Toggle ---
+    function toggleCRT() {
+      crtEnabled = !crtEnabled;
+      crtOverlay.classList.toggle('active', crtEnabled);
+      document.getElementById('btn-crt').classList.toggle('active', crtEnabled);
+    }
+
+    // --- Sound Toggle ---
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('btn-sound');
+      btn.classList.toggle('active', soundEnabled);
+
+      if (unityInstance) {
+        // Mute/unmute Unity audio via AudioListener
+        if (soundEnabled) {
+          unityInstance.SendMessage('AudioManager', 'UnmuteAll');
+        } else {
+          unityInstance.SendMessage('AudioManager', 'MuteAll');
+        }
+      }
+
+      // Update icon
+      btn.innerHTML = soundEnabled
+        ? '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>'
+        : '<svg viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>';
+    }
+
+    // --- Fullscreen Toggle ---
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    // --- Info Panel Toggle ---
+    function toggleInfo() {
+      infoPanelOpen = !infoPanelOpen;
+      infoPanel.classList.toggle('open', infoPanelOpen);
+      document.getElementById('btn-info').classList.toggle('active', infoPanelOpen);
+    }
+
+    // --- Mobile D-Pad ---
+    (function setupMobileControls() {
+      const buttons = document.querySelectorAll('.mobile-btn[data-key]');
+      buttons.forEach(btn => {
+        const keyCode = btn.dataset.key;
+
+        function sendKey(type) {
+          const event = new KeyboardEvent(type, {
+            key: keyCode,
+            code: 'Key' + keyCode.toUpperCase(),
+            bubbles: true,
+          });
+          canvas.dispatchEvent(event);
+        }
+
+        btn.addEventListener('touchstart', (e) => {
+          e.preventDefault();
+          sendKey('keydown');
+          btn.style.background = 'rgba(0, 240, 255, 0.2)';
+        });
+
+        btn.addEventListener('touchend', (e) => {
+          e.preventDefault();
+          sendKey('keyup');
+          btn.style.background = '';
+        });
+      });
+    })();
+
+    // --- Keyboard Shortcuts ---
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && infoPanelOpen) {
+        toggleInfo();
+      }
+    });
+
+    // --- Service Worker ---
+    window.addEventListener('load', () => {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('ServiceWorker.js');
+      }
+    });
+
+    // --- Prevent context menu in game ---
+    canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
     </script>
   </body>
 </html>

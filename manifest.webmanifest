@@ -1,15 +1,19 @@
 {
-    "name": "Canto CyberDEX",
-    "short_name": "Canto CyberDEX",
-    "start_url": "index.html",
-    "display": "fullscreen",
-    "background_color": "#1F1F20",
-    "theme_color": "#000",
-    "description": "",
-    "icons": [{
+  "name": "CyberDEX - Neon Underground",
+  "short_name": "CyberDEX",
+  "description": "Explore the neon underground in this cyberpunk experience built on Canto",
+  "start_url": "/index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0a0a0f",
+  "theme_color": "#00f0ff",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
       "src": "TemplateData/icons/unity-logo-dark.png",
       "sizes": "144x144",
       "type": "image/png",
       "purpose": "any maskable"
-    }]
-  }
+    }
+  ]
+}
