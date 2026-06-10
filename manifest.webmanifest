@@ -1,11 +1,11 @@
 {
-    "name": "Canto CyberDEX",
-    "short_name": "Canto CyberDEX",
+    "name": "CyberDEX // Ghost Protocol",
+    "short_name": "CyberDEX",
     "start_url": "index.html",
     "display": "fullscreen",
-    "background_color": "#1F1F20",
-    "theme_color": "#000",
-    "description": "",
+    "background_color": "#05060d",
+    "theme_color": "#15f5ff",
+    "description": "A neon cyberpunk puzzle game. Breach the data nodes, dodge the black ICE, drain the vault. Off-chain $DEX economy.",
     "icons": [{
       "src": "TemplateData/icons/unity-logo-dark.png",
       "sizes": "144x144",

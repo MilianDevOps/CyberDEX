@@ -1,103 +1,125 @@
 <!DOCTYPE html>
 <html lang="en-us">
   <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>CyberDEX</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
-    <link rel="manifest" href="manifest.webmanifest">
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>CyberDEX // Ghost Protocol</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- three.js is loaded as an ES module from CDN.
+         The game itself is 100% client-side and on-chain free: the in-game
+         $DEX economy is simulated locally (migrated off Canto). -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+        }
+      }
+    </script>
   </head>
   <body>
-    <div id="unity-container">
-      <canvas id="unity-canvas" width=480 height=320></canvas>
-      <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
-        <div id="unity-progress-bar-empty">
-          <div id="unity-progress-bar-full"></div>
+    <!-- ===== 3D viewport ===== -->
+    <canvas id="game"></canvas>
+
+    <!-- ===== Heads up display ===== -->
+    <div id="hud" class="hidden">
+      <div id="crosshair">+</div>
+
+      <div id="hud-top">
+        <div id="wallet" class="panel">
+          <div class="panel-label">JACKED-IN WALLET</div>
+          <div id="wallet-addr">0x0000…0000</div>
+          <div id="wallet-bal"><span id="bal">0</span> <span class="tok">$DEX</span></div>
+        </div>
+
+        <div id="objective" class="panel">
+          <div class="panel-label">OBJECTIVE</div>
+          <div id="objective-text">Hack the data nodes</div>
+          <div id="shards-row">
+            SHARDS <span id="shards">0</span><span class="dim">/5</span>
+          </div>
         </div>
       </div>
-      <div id="unity-warning"> </div>
+
+      <div id="hud-bottom">
+        <div id="integrity-wrap" class="panel">
+          <div class="panel-label">INTEGRITY</div>
+          <div id="integrity-bar"><div id="integrity-fill"></div></div>
+        </div>
+      </div>
+
+      <div id="prompt" class="hidden"></div>
+      <div id="toast-stack"></div>
     </div>
-    <script>
-      window.addEventListener("load", function () {
-        if ("serviceWorker" in navigator) {
-          navigator.serviceWorker.register("ServiceWorker.js");
-        }
-      });
 
-      var container = document.querySelector("#unity-container");
-      var canvas = document.querySelector("#unity-canvas");
-      var loadingBar = document.querySelector("#unity-loading-bar");
-      var progressBarFull = document.querySelector("#unity-progress-bar-full");
-      var warningBanner = document.querySelector("#unity-warning");
+    <!-- ===== Start menu ===== -->
+    <div id="menu" class="overlay">
+      <div class="scanlines"></div>
+      <div class="menu-inner">
+        <div class="glitch" data-text="CYBERDEX">CYBERDEX</div>
+        <div class="subtitle">// GHOST PROTOCOL</div>
+        <p class="lore">
+          The CyberDEX core has been sealed behind black ICE. Jack into the
+          grid, breach the five data nodes, and reassemble the decryption key
+          to drain the vault. Every shard pays out in <b>$DEX</b>.
+          <br /><br />
+          <span class="dim">No chain. No gas. No Canto. Just you and the matrix.</span>
+        </p>
+        <button id="btn-start" class="cyber-btn">JACK IN</button>
+        <div class="controls">
+          <span><b>WASD</b> move</span>
+          <span><b>MOUSE</b> look</span>
+          <span><b>SHIFT</b> sprint</span>
+          <span><b>E</b> interact</span>
+          <span><b>ESC</b> pause</span>
+        </div>
+        <div id="wallet-note" class="dim small"></div>
+      </div>
+    </div>
 
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
-      function unityShowBanner(msg, type) {
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-        }
-        var div = document.createElement('div');
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
-      }
+    <!-- ===== Pause ===== -->
+    <div id="pause" class="overlay hidden">
+      <div class="scanlines"></div>
+      <div class="menu-inner">
+        <div class="glitch small-glitch" data-text="PAUSED">PAUSED</div>
+        <button id="btn-resume" class="cyber-btn">RESUME</button>
+        <button id="btn-reset" class="cyber-btn ghost">ABORT RUN</button>
+      </div>
+    </div>
 
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/CyberDEX.loader.js";
-      var config = {
-        dataUrl: buildUrl + "/CyberDEX.data",
-        frameworkUrl: buildUrl + "/CyberDEX.framework.js",
-        codeUrl: buildUrl + "/CyberDEX.wasm",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "Sample Inc.",
-        productName: "Canto CyberDEX",
-        productVersion: "1.0",
-        showBanner: unityShowBanner,
-      };
+    <!-- ===== Hack minigame ===== -->
+    <div id="hack" class="overlay hidden">
+      <div class="scanlines"></div>
+      <div class="hack-box">
+        <div class="hack-title">BREACHING NODE…</div>
+        <div class="hack-sub" id="hack-sub">Lock the signal inside the green band</div>
+        <div id="hack-track"><div id="hack-zone"></div><div id="hack-cursor"></div></div>
+        <div id="hack-pips"></div>
+        <div class="hack-hint">[ SPACE / CLICK to lock ]</div>
+        <button id="hack-abort" class="cyber-btn ghost small-btn">DISCONNECT</button>
+      </div>
+    </div>
 
-      // By default Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
+    <!-- ===== End screen ===== -->
+    <div id="end" class="overlay hidden">
+      <div class="scanlines"></div>
+      <div class="menu-inner">
+        <div id="end-title" class="glitch" data-text="ACCESS GRANTED">ACCESS GRANTED</div>
+        <p id="end-text" class="lore"></p>
+        <button id="btn-again" class="cyber-btn">RUN IT BACK</button>
+      </div>
+    </div>
 
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
-        var meta = document.createElement('meta');
-        meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
-        document.getElementsByTagName('head')[0].appendChild(meta);
-      }
+    <div id="loading" class="overlay">
+      <div class="menu-inner">
+        <div class="boot">BOOTING CYBERDEX KERNEL…</div>
+        <div class="boot-bar"><div class="boot-fill"></div></div>
+      </div>
+    </div>
 
-      loadingBar.style.display = "block";
-
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        createUnityInstance(canvas, config, (progress) => {
-          progressBarFull.style.width = 100 * progress + "%";
-        }).then((unityInstance) => {
-          loadingBar.style.display = "none";
-        }).catch((message) => {
-          alert(message);
-        });
-      };
-      document.body.appendChild(script);
-    </script>
+    <script type="module" src="game/main.js"></script>
   </body>
 </html>
