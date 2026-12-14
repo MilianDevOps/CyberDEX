@@ -2998,6 +2998,167 @@ body {
 
 .profile-game-hours { font-size: 0.6rem; color: var(--steam-text-dim); margin-top: 2px; }
 
+/* ============ WORKSHOP VIEW ============ */
+.workshop-view { padding: 0; }
+
+.workshop-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.workshop-search {
+  position: relative;
+  width: 240px;
+  flex-shrink: 0;
+}
+
+.workshop-search-input {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  padding: 8px 32px 8px 12px;
+  color: var(--steam-text-bright);
+  font-size: 0.72rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s ease;
+  box-sizing: border-box;
+}
+
+.workshop-search-input:focus { border-color: rgba(0,240,255,0.3); }
+.workshop-search-input::placeholder { color: var(--steam-text-dim); }
+
+.workshop-categories {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.workshop-cat {
+  padding: 6px 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  color: var(--steam-text-secondary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.workshop-cat:hover {
+  border-color: rgba(0,240,255,0.15);
+  color: var(--steam-text-bright);
+}
+
+.workshop-cat.active {
+  background: rgba(0,240,255,0.08);
+  border-color: rgba(0,240,255,0.25);
+  color: var(--neon-cyan);
+}
+
+.workshop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.workshop-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.workshop-card:hover {
+  border-color: rgba(0,240,255,0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.workshop-card-thumb {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.workshop-card-icon { font-size: 2.2rem; }
+
+.workshop-card-body { padding: 14px; }
+
+.workshop-card-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--steam-text-bright);
+  margin-bottom: 2px;
+}
+
+.workshop-card-author {
+  font-size: 0.6rem;
+  color: var(--steam-text-dim);
+  margin-bottom: 8px;
+}
+
+.workshop-card-desc {
+  font-size: 0.68rem;
+  color: var(--steam-text-secondary);
+  line-height: 1.5;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.workshop-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.workshop-card-stats {
+  display: flex;
+  gap: 10px;
+}
+
+.workshop-stat {
+  font-size: 0.6rem;
+  color: var(--steam-text-dim);
+}
+
+.workshop-subscribe-btn {
+  padding: 5px 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(0,240,255,0.2);
+  background: rgba(0,240,255,0.06);
+  color: var(--neon-cyan);
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.workshop-subscribe-btn:hover {
+  background: rgba(0,240,255,0.12);
+  border-color: rgba(0,240,255,0.35);
+}
+
+.workshop-subscribe-btn.subscribed {
+  background: rgba(76,175,80,0.1);
+  border-color: rgba(76,175,80,0.25);
+  color: var(--steam-green-bright);
+}
+
 /* ============ RESPONSIVE: CHAT & PROFILE ============ */
 @media (max-width: 768px) {
   .chat-panel { width: 100%; }
