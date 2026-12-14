@@ -514,6 +514,272 @@
           </div>
         </div>
       </div>
+
+      <!-- ============ SETTINGS VIEW ============ -->
+      <div id="settings-view" class="settings-view" style="display: none;">
+        <div class="settings-layout">
+          <nav class="settings-nav">
+            <div class="settings-nav-title">Settings</div>
+            <button class="settings-nav-item active" data-settings-tab="display" onclick="switchSettingsTab('display')">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z"/></svg>
+              Display
+            </button>
+            <button class="settings-nav-item" data-settings-tab="audio" onclick="switchSettingsTab('audio')">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+              Audio
+            </button>
+            <button class="settings-nav-item" data-settings-tab="controls" onclick="switchSettingsTab('controls')">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M15 7.5V2H9v5.5l3 3 3-3zM7.5 9H2v6h5.5l3-3-3-3zM9 16.5V22h6v-5.5l-3-3-3 3zM16.5 9l-3 3 3 3H22V9h-5.5z"/></svg>
+              Controls
+            </button>
+            <button class="settings-nav-item" data-settings-tab="game" onclick="switchSettingsTab('game')">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+              Game
+            </button>
+            <button class="settings-nav-item" data-settings-tab="about" onclick="switchSettingsTab('about')">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+              About
+            </button>
+          </nav>
+
+          <div class="settings-content">
+            <!-- Display Settings -->
+            <div class="settings-panel active" id="settings-display">
+              <h2 class="settings-panel-title">Display</h2>
+
+              <div class="setting-group">
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <div class="setting-label">CRT Filter</div>
+                    <div class="setting-desc">Apply a retro CRT scanline overlay effect</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="set-crt" onchange="settingsToggleCRT(this.checked)">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <div class="setting-label">Fullscreen Mode</div>
+                    <div class="setting-desc">Launch game in fullscreen</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="set-fullscreen" onchange="saveSetting('fullscreen', this.checked)">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <div class="setting-label">Show FPS Counter</div>
+                    <div class="setting-desc">Display frames per second in the game overlay</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="set-fps" checked onchange="saveSetting('showFps', this.checked)">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <div class="setting-label">UI Scale</div>
+                    <div class="setting-desc">Adjust the size of interface elements</div>
+                  </div>
+                  <div class="setting-radios">
+                    <label class="radio-option">
+                      <input type="radio" name="ui-scale" value="small" onchange="saveSetting('uiScale', 'small')">
+                      <span>Small</span>
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="ui-scale" value="medium" checked onchange="saveSetting('uiScale', 'medium')">
+                      <span>Medium</span>
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="ui-scale" value="large" onchange="saveSetting('uiScale', 'large')">
+                      <span>Large</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Audio Settings -->
+            <div class="settings-panel" id="settings-audio">
+              <h2 class="settings-panel-title">Audio</h2>
+
+              <div class="setting-group">
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <div class="setting-label">Master Volume</div>
+                    <div class="setting-desc">Overall audio level</div>
+                  </div>
+                  <div class="setting-slider-wrap">
+                    <input type="range" class="setting-slider" id="set-master-vol" min="0" max="100" value="80" oninput="updateSliderLabel(this); saveSetting('masterVol', this.value)">
+                    <span class="slider-value" id="lbl-master-vol">80</span>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <div class="setting-label">Music Volume</div>
+                    <div class="setting-desc">Background music level</div>
+                  </div>
+                  <div class="setting-slider-wrap">
+                    <input type="range" class="setting-slider" id="set-music-vol" min="0" max="100" value="70" oninput="updateSliderLabel(this); saveSetting('musicVol', this.value)">
+                    <span class="slider-value" id="lbl-music-vol">70</span>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <div class="setting-label">SFX Volume</div>
+                    <div class="setting-desc">Sound effects level</div>
+                  </div>
+                  <div class="setting-slider-wrap">
+                    <input type="range" class="setting-slider" id="set-sfx-vol" min="0" max="100" value="90" oninput="updateSliderLabel(this); saveSetting('sfxVol', this.value)">
+                    <span class="slider-value" id="lbl-sfx-vol">90</span>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <div class="setting-label">Mute All</div>
+                    <div class="setting-desc">Silence all game audio</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="set-mute" onchange="settingsToggleMute(this.checked)">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controls Settings -->
+            <div class="settings-panel" id="settings-controls">
+              <h2 class="settings-panel-title">Controls</h2>
+
+              <div class="setting-group">
+                <div class="setting-label" style="margin-bottom: 12px;">Key Bindings</div>
+                <table class="keybinds-table">
+                  <thead>
+                    <tr><th>Action</th><th>Key</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Move Forward</td><td><kbd>W</kbd></td></tr>
+                    <tr><td>Move Left</td><td><kbd>A</kbd></td></tr>
+                    <tr><td>Move Backward</td><td><kbd>S</kbd></td></tr>
+                    <tr><td>Move Right</td><td><kbd>D</kbd></td></tr>
+                    <tr><td>Look Around</td><td><kbd>Mouse</kbd></td></tr>
+                    <tr><td>Interact</td><td><kbd>E</kbd></td></tr>
+                    <tr><td>Jump</td><td><kbd>Space</kbd></td></tr>
+                    <tr><td>Exit / Release Cursor</td><td><kbd>Esc</kbd></td></tr>
+                  </tbody>
+                </table>
+
+                <div class="setting-row" style="margin-top: 20px;">
+                  <div class="setting-info">
+                    <div class="setting-label">Invert Y-Axis</div>
+                    <div class="setting-desc">Invert vertical mouse movement</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="set-invert-y" onchange="saveSetting('invertY', this.checked)">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <div class="setting-label">Mouse Sensitivity</div>
+                    <div class="setting-desc">Camera rotation speed</div>
+                  </div>
+                  <div class="setting-slider-wrap">
+                    <input type="range" class="setting-slider" id="set-sensitivity" min="1" max="100" value="50" oninput="updateSliderLabel(this); saveSetting('sensitivity', this.value)">
+                    <span class="slider-value" id="lbl-sensitivity">50</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Game Settings -->
+            <div class="settings-panel" id="settings-game">
+              <h2 class="settings-panel-title">Game</h2>
+
+              <div class="setting-group">
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <div class="setting-label">Show Tutorial Tips</div>
+                    <div class="setting-desc">Display helpful hints during gameplay</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="set-tutorials" checked onchange="saveSetting('tutorials', this.checked)">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <div class="setting-label">Show HUD</div>
+                    <div class="setting-desc">Display the in-game heads-up display</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="set-hud" checked onchange="saveSetting('showHud', this.checked)">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <div class="setting-label">Language</div>
+                    <div class="setting-desc">Interface language</div>
+                  </div>
+                  <select class="setting-select" id="set-language" onchange="saveSetting('language', this.value)">
+                    <option value="en" selected>English</option>
+                    <option value="es" disabled>Espa&ntilde;ol (coming soon)</option>
+                    <option value="ja" disabled>&#26085;&#26412;&#35486; (coming soon)</option>
+                    <option value="zh" disabled>&#20013;&#25991; (coming soon)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- About Settings -->
+            <div class="settings-panel" id="settings-about">
+              <h2 class="settings-panel-title">About</h2>
+
+              <div class="setting-group about-info-block">
+                <div class="about-logo-block">
+                  <span class="about-logo-text">CYBER<span style="color: var(--neon-magenta);">DEX</span></span>
+                  <span class="about-version-tag">v1.0.0</span>
+                </div>
+
+                <div class="about-meta-grid">
+                  <div class="meta-row"><span class="meta-label">Build</span><span class="meta-value">WebGL / WASM</span></div>
+                  <div class="meta-row"><span class="meta-label">Engine</span><span class="meta-value">Unity</span></div>
+                  <div class="meta-row"><span class="meta-label">Network</span><span class="meta-value highlight">Canto</span></div>
+                  <div class="meta-row"><span class="meta-label">Developer</span><span class="meta-value">MilianDevOps</span></div>
+                  <div class="meta-row"><span class="meta-label">Inspired By</span><span class="meta-value highlight">Age of Rust</span></div>
+                </div>
+
+                <div class="about-credits">
+                  <div class="setting-label" style="margin-bottom: 8px;">Credits</div>
+                  <p class="about-credit-text">Game Design &amp; Development &mdash; MilianDevOps</p>
+                  <p class="about-credit-text">Launcher UI &mdash; CyberDEX Team</p>
+                  <p class="about-credit-text">Inspired by Age of Rust by SpacePirate Games</p>
+                  <p class="about-credit-text">Built on the Canto ecosystem</p>
+                </div>
+
+                <div class="about-links">
+                  <button class="btn-secondary" onclick="switchTab('changelog'); showView('library');">View Changelog</button>
+                  <button class="btn-secondary" style="opacity: 0.5; cursor: default;">Report a Bug</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
     </div>
 
     <!-- ============ GAME VIEW (fullscreen game) ============ -->
@@ -594,8 +860,26 @@
 
     // --- View Switching ---
     function showView(view) {
+      const settingsView = document.getElementById('settings-view');
+      const libraryContent = document.querySelector('.hero-banner');
+      const contentGrid = document.querySelector('.content-grid');
+
       document.querySelectorAll('.topbar-nav a').forEach(a => a.classList.remove('active'));
-      event.target.classList.add('active');
+      if (event && event.target) event.target.classList.add('active');
+
+      document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+
+      if (view === 'settings') {
+        settingsView.style.display = 'block';
+        if (libraryContent) libraryContent.style.display = 'none';
+        if (contentGrid) contentGrid.style.display = 'none';
+        document.querySelector('.sidebar-item[onclick*="settings"]').classList.add('active');
+      } else {
+        settingsView.style.display = 'none';
+        if (libraryContent) libraryContent.style.display = '';
+        if (contentGrid) contentGrid.style.display = '';
+        document.querySelector('.sidebar-section .sidebar-item:first-child').classList.add('active');
+      }
     }
 
     // --- Unity Warning Banner ---
@@ -788,6 +1072,86 @@
     const spinStyle = document.createElement('style');
     spinStyle.textContent = '@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
     document.head.appendChild(spinStyle);
+
+    // =============================================
+    //  SETTINGS SYSTEM
+    // =============================================
+
+    function switchSettingsTab(tabName) {
+      document.querySelectorAll('.settings-nav-item').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.settings-panel').forEach(p => p.classList.remove('active'));
+      const btn = document.querySelector(`.settings-nav-item[data-settings-tab="${tabName}"]`);
+      const panel = document.getElementById('settings-' + tabName);
+      if (btn) btn.classList.add('active');
+      if (panel) panel.classList.add('active');
+    }
+
+    function saveSetting(key, value) {
+      try { localStorage.setItem('cyberdex_' + key, JSON.stringify(value)); } catch (e) {}
+    }
+
+    function loadSetting(key, fallback) {
+      try {
+        const v = localStorage.getItem('cyberdex_' + key);
+        return v !== null ? JSON.parse(v) : fallback;
+      } catch (e) { return fallback; }
+    }
+
+    function updateSliderLabel(slider) {
+      const label = document.getElementById('lbl-' + slider.id.replace('set-', ''));
+      if (label) label.textContent = slider.value;
+    }
+
+    function settingsToggleCRT(on) {
+      crtEnabled = on;
+      crtOverlay.classList.toggle('active', on);
+      document.getElementById('btn-crt').classList.toggle('active', on);
+      saveSetting('crt', on);
+    }
+
+    function settingsToggleMute(muted) {
+      soundEnabled = !muted;
+      saveSetting('mute', muted);
+      if (unityInstance) {
+        unityInstance.SendMessage('AudioManager', muted ? 'MuteAll' : 'UnmuteAll');
+      }
+    }
+
+    (function loadSettings() {
+      const crt = loadSetting('crt', false);
+      document.getElementById('set-crt').checked = crt;
+      if (crt) settingsToggleCRT(true);
+
+      document.getElementById('set-fullscreen').checked = loadSetting('fullscreen', false);
+      document.getElementById('set-fps').checked = loadSetting('showFps', true);
+
+      const scale = loadSetting('uiScale', 'medium');
+      const scaleRadio = document.querySelector(`input[name="ui-scale"][value="${scale}"]`);
+      if (scaleRadio) scaleRadio.checked = true;
+
+      const masterVol = loadSetting('masterVol', 80);
+      const musicVol = loadSetting('musicVol', 70);
+      const sfxVol = loadSetting('sfxVol', 90);
+      document.getElementById('set-master-vol').value = masterVol;
+      document.getElementById('lbl-master-vol').textContent = masterVol;
+      document.getElementById('set-music-vol').value = musicVol;
+      document.getElementById('lbl-music-vol').textContent = musicVol;
+      document.getElementById('set-sfx-vol').value = sfxVol;
+      document.getElementById('lbl-sfx-vol').textContent = sfxVol;
+
+      const muted = loadSetting('mute', false);
+      document.getElementById('set-mute').checked = muted;
+      if (muted) soundEnabled = false;
+
+      document.getElementById('set-invert-y').checked = loadSetting('invertY', false);
+      const sens = loadSetting('sensitivity', 50);
+      document.getElementById('set-sensitivity').value = sens;
+      document.getElementById('lbl-sensitivity').textContent = sens;
+
+      document.getElementById('set-tutorials').checked = loadSetting('tutorials', true);
+      document.getElementById('set-hud').checked = loadSetting('showHud', true);
+      document.getElementById('set-language').value = loadSetting('language', 'en');
+    })();
 
     </script>
   </body>
