@@ -23,7 +23,7 @@
       </div>
       <nav class="topbar-nav">
         <a class="active" onclick="showView('library')">Library</a>
-        <a onclick="showView('library')">Store</a>
+        <a onclick="showView('store')">Store</a>
         <a onclick="showView('library')">Community</a>
         <a onclick="showView('library')">News</a>
         <a onclick="showView('settings')">Settings</a>
@@ -434,6 +434,14 @@
               <div class="meta-row">
                 <span class="meta-label">Inspired By</span>
                 <span class="meta-value highlight">Age of Rust</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Playtime</span>
+                <span class="meta-value" id="playtime-display">0h 0m</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Last Played</span>
+                <span class="meta-value" id="last-played-display">Never</span>
               </div>
             </div>
           </div>
