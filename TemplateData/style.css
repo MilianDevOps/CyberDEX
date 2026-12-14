@@ -1197,6 +1197,27 @@ body {
   margin-bottom: 16px;
 }
 
+.store-view {
+  animation: fadeIn 0.25s ease;
+}
+
+.store-featured {
+  position: relative;
+  padding: 40px 24px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.store-featured-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.store-featured-content {
+  position: relative;
+  z-index: 1;
+}
+
 .store-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));

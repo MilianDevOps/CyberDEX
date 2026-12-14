@@ -523,6 +523,110 @@
         </div>
       </div>
 
+      <!-- ============ STORE VIEW ============ -->
+      <div id="store-view" class="store-view" style="display: none;">
+        <div class="store-featured">
+          <div class="store-featured-bg" style="background: linear-gradient(135deg, rgba(0,240,255,0.08) 0%, rgba(255,0,80,0.08) 100%);"></div>
+          <div class="store-featured-content">
+            <div class="hero-badge"><div class="hero-badge-dot"></div>Featured</div>
+            <h2 style="font-family: 'Orbitron', sans-serif; font-size: 1.6rem; font-weight: 900; color: var(--steam-text-bright); margin: 8px 0;">CYBERDEX: NEON EXPANSION</h2>
+            <p style="font-size: 0.78rem; color: var(--steam-text-dim); max-width: 500px; line-height: 1.6;">New zones, new puzzles, and deeper lore. Explore the upper grid sectors and uncover the architects' final message.</p>
+            <div style="margin-top: 14px; display: flex; gap: 8px;">
+              <button class="btn-play" style="font-size: 0.72rem; padding: 8px 20px;" onclick="simulateDownload('CyberDEX: Neon Expansion')">Add to Library</button>
+              <button class="btn-secondary" onclick="addToWishlist('CyberDEX: Neon Expansion')">Wishlist</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding: 20px 24px;">
+          <h3 style="font-size: 0.85rem; font-weight: 700; color: var(--steam-text-bright); margin-bottom: 14px;">Browse Games</h3>
+          <div class="store-grid">
+            <div class="store-card">
+              <div class="store-card-thumb" style="background: linear-gradient(135deg, #1a1a2e, #16213e);">&#128126;</div>
+              <div class="store-card-body">
+                <div class="store-card-title">Vortex Protocol</div>
+                <div class="store-card-tags"><span class="store-card-tag">Action</span><span class="store-card-tag">Sci-Fi</span></div>
+                <div class="store-card-footer">
+                  <span class="store-card-price free">Free</span>
+                  <button class="store-card-btn add-library" onclick="simulateDownload('Vortex Protocol')">Install</button>
+                </div>
+              </div>
+            </div>
+            <div class="store-card">
+              <div class="store-card-thumb" style="background: linear-gradient(135deg, #2d1b3d, #1a1a2e);">&#128302;</div>
+              <div class="store-card-body">
+                <div class="store-card-title">Neon Runner</div>
+                <div class="store-card-tags"><span class="store-card-tag">Platformer</span><span class="store-card-tag">Cyberpunk</span></div>
+                <div class="store-card-footer">
+                  <span class="store-card-price free">Free</span>
+                  <button class="store-card-btn add-library" onclick="simulateDownload('Neon Runner')">Install</button>
+                </div>
+              </div>
+            </div>
+            <div class="store-card">
+              <div class="store-card-thumb" style="background: linear-gradient(135deg, #1b2838, #0d1117);">&#127758;</div>
+              <div class="store-card-body">
+                <div class="store-card-title">Age of Rust: Echoes</div>
+                <div class="store-card-tags"><span class="store-card-tag">Puzzle</span><span class="store-card-tag">Blockchain</span></div>
+                <div class="store-card-footer">
+                  <span class="store-card-price paid">2,500 CANTO</span>
+                  <button class="store-card-btn wishlist" onclick="addToWishlist('Age of Rust: Echoes')">Wishlist</button>
+                </div>
+              </div>
+            </div>
+            <div class="store-card">
+              <div class="store-card-thumb" style="background: linear-gradient(135deg, #0a1628, #1a0a28);">&#128640;</div>
+              <div class="store-card-body">
+                <div class="store-card-title">Grid Phantom</div>
+                <div class="store-card-tags"><span class="store-card-tag">Stealth</span><span class="store-card-tag">Hacking</span></div>
+                <div class="store-card-footer">
+                  <span class="store-card-price free">Free</span>
+                  <button class="store-card-btn add-library" onclick="simulateDownload('Grid Phantom')">Install</button>
+                </div>
+              </div>
+            </div>
+            <div class="store-card">
+              <div class="store-card-thumb" style="background: linear-gradient(135deg, #1a0a0a, #2d1b1b);">&#9876;&#65039;</div>
+              <div class="store-card-body">
+                <div class="store-card-title">Datacore Siege</div>
+                <div class="store-card-tags"><span class="store-card-tag">Strategy</span><span class="store-card-tag">Tower Defense</span></div>
+                <div class="store-card-footer">
+                  <span class="store-card-price paid">1,000 CANTO</span>
+                  <button class="store-card-btn wishlist" onclick="addToWishlist('Datacore Siege')">Wishlist</button>
+                </div>
+              </div>
+            </div>
+            <div class="store-card">
+              <div class="store-card-thumb" style="background: linear-gradient(135deg, #0a2818, #1a2e0a);">&#127793;</div>
+              <div class="store-card-body">
+                <div class="store-card-title">Synth Garden</div>
+                <div class="store-card-tags"><span class="store-card-tag">Zen</span><span class="store-card-tag">Simulation</span></div>
+                <div class="store-card-footer">
+                  <span class="store-card-price free">Free</span>
+                  <button class="store-card-btn add-library" onclick="simulateDownload('Synth Garden')">Install</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ DOWNLOAD OVERLAY ============ -->
+      <div id="download-overlay">
+        <div class="download-box">
+          <div class="download-title" id="download-game-title">INSTALLING...</div>
+          <div class="download-status" id="download-status">Preparing download...</div>
+          <div class="download-bar">
+            <div class="download-bar-fill" id="download-bar-fill"></div>
+          </div>
+          <div class="download-percent" id="download-percent">0%</div>
+          <div class="download-speed" id="download-speed">-- MB/s</div>
+        </div>
+      </div>
+
+      <!-- ============ TOAST NOTIFICATIONS ============ -->
+      <div id="toast-container"></div>
+
       <!-- ============ SETTINGS VIEW ============ -->
       <div id="settings-view" class="settings-view" style="display: none;">
         <div class="settings-layout">
@@ -869,6 +973,7 @@
     // --- View Switching ---
     function showView(view) {
       const settingsView = document.getElementById('settings-view');
+      const storeView = document.getElementById('store-view');
       const libraryContent = document.querySelector('.hero-banner');
       const contentGrid = document.querySelector('.content-grid');
 
@@ -877,13 +982,17 @@
 
       document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
 
+      settingsView.style.display = 'none';
+      storeView.style.display = 'none';
+      if (libraryContent) libraryContent.style.display = 'none';
+      if (contentGrid) contentGrid.style.display = 'none';
+
       if (view === 'settings') {
         settingsView.style.display = 'block';
-        if (libraryContent) libraryContent.style.display = 'none';
-        if (contentGrid) contentGrid.style.display = 'none';
         document.querySelector('.sidebar-item[onclick*="settings"]').classList.add('active');
+      } else if (view === 'store') {
+        storeView.style.display = 'block';
       } else {
-        settingsView.style.display = 'none';
         if (libraryContent) libraryContent.style.display = '';
         if (contentGrid) contentGrid.style.display = '';
         document.querySelector('.sidebar-section .sidebar-item:first-child').classList.add('active');
@@ -934,6 +1043,7 @@
       if (gamePlaying) {
         gameView.classList.add('active');
         canvas.focus();
+        startPlaytimeTracker();
         return;
       }
 
@@ -984,6 +1094,8 @@
           resetPlayButton();
           canvas.focus();
           startFPSCounter();
+          startPlaytimeTracker();
+          showToast('info', 'CyberDEX Launched', 'Welcome to the neon underground.');
         }).catch((message) => {
           unityShowBanner(message, 'error');
           resetPlayButton();
@@ -1001,6 +1113,8 @@
     function exitGame() {
       gameView.classList.remove('active');
       gamePlaying = false;
+      stopPlaytimeTracker();
+      updateLastPlayedDisplay();
       resetPlayButton();
       btnPlay.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Resume';
     }
@@ -1124,6 +1238,190 @@
         unityInstance.SendMessage('AudioManager', muted ? 'MuteAll' : 'UnmuteAll');
       }
     }
+
+    // =============================================
+    //  STORE & DOWNLOAD SIMULATION
+    // =============================================
+
+    function simulateDownload(gameName) {
+      const overlay = document.getElementById('download-overlay');
+      const titleEl = document.getElementById('download-game-title');
+      const statusEl = document.getElementById('download-status');
+      const barFill = document.getElementById('download-bar-fill');
+      const percentEl = document.getElementById('download-percent');
+      const speedEl = document.getElementById('download-speed');
+
+      titleEl.textContent = 'INSTALLING: ' + gameName.toUpperCase();
+      statusEl.textContent = 'Connecting to CDN...';
+      barFill.style.width = '0%';
+      percentEl.textContent = '0%';
+      speedEl.textContent = '-- MB/s';
+      overlay.classList.add('active');
+
+      let progress = 0;
+      const phases = [
+        { at: 0, msg: 'Connecting to CDN...' },
+        { at: 5, msg: 'Downloading game data...' },
+        { at: 30, msg: 'Extracting assets...' },
+        { at: 60, msg: 'Compiling shaders...' },
+        { at: 85, msg: 'Verifying integrity...' },
+        { at: 95, msg: 'Finalizing installation...' },
+      ];
+
+      const interval = setInterval(() => {
+        progress += Math.random() * 3 + 0.5;
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(interval);
+          barFill.style.width = '100%';
+          percentEl.textContent = '100%';
+          statusEl.textContent = 'Installation complete!';
+          speedEl.textContent = '';
+          setTimeout(() => {
+            overlay.classList.remove('active');
+            showToast('download', gameName + ' Installed', 'Ready to play from your library.');
+          }, 800);
+          return;
+        }
+
+        barFill.style.width = progress.toFixed(1) + '%';
+        percentEl.textContent = Math.floor(progress) + '%';
+        speedEl.textContent = (Math.random() * 40 + 10).toFixed(1) + ' MB/s';
+
+        for (let i = phases.length - 1; i >= 0; i--) {
+          if (progress >= phases[i].at) {
+            statusEl.textContent = phases[i].msg;
+            break;
+          }
+        }
+      }, 80);
+    }
+
+    function addToWishlist(gameName) {
+      showToast('wishlist', 'Added to Wishlist', gameName + ' has been wishlisted.');
+    }
+
+    // =============================================
+    //  TOAST NOTIFICATION SYSTEM
+    // =============================================
+
+    function showToast(type, title, desc) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+
+      const icons = {
+        achievement: '&#127942;',
+        download: '&#128229;',
+        wishlist: '&#10084;&#65039;',
+        info: '&#128276;',
+      };
+
+      const labels = {
+        achievement: 'Achievement Unlocked',
+        download: 'Download Complete',
+        wishlist: 'Wishlist',
+        info: 'Notification',
+      };
+
+      toast.innerHTML = `
+        <div class="toast-icon">${icons[type] || icons.info}</div>
+        <div class="toast-body">
+          <div class="toast-label">${labels[type] || labels.info}</div>
+          <div class="toast-title">${title}</div>
+          <div class="toast-desc">${desc}</div>
+        </div>
+      `;
+
+      container.appendChild(toast);
+      playToastSound();
+
+      setTimeout(() => {
+        toast.classList.add('dismissing');
+        toast.addEventListener('animationend', () => toast.remove());
+      }, 4500);
+    }
+
+    function playToastSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.08);
+        osc.frequency.exponentialRampToValueAtTime(1760, ctx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.4);
+      } catch (e) {}
+    }
+
+    // =============================================
+    //  PLAYTIME TRACKER
+    // =============================================
+
+    let playtimeInterval = null;
+
+    function getPlaytime() {
+      try { return parseInt(localStorage.getItem('cyberdex_playtime') || '0', 10); } catch (e) { return 0; }
+    }
+
+    function savePlaytime(seconds) {
+      try { localStorage.setItem('cyberdex_playtime', String(seconds)); } catch (e) {}
+    }
+
+    function formatPlaytime(totalSeconds) {
+      const h = Math.floor(totalSeconds / 3600);
+      const m = Math.floor((totalSeconds % 3600) / 60);
+      return h + 'h ' + m + 'm';
+    }
+
+    function updatePlaytimeDisplay() {
+      const el = document.getElementById('playtime-display');
+      if (el) el.textContent = formatPlaytime(getPlaytime());
+    }
+
+    function startPlaytimeTracker() {
+      if (playtimeInterval) return;
+      try { localStorage.setItem('cyberdex_lastPlayed', new Date().toISOString()); } catch (e) {}
+      playtimeInterval = setInterval(() => {
+        savePlaytime(getPlaytime() + 1);
+        updatePlaytimeDisplay();
+      }, 1000);
+    }
+
+    function stopPlaytimeTracker() {
+      if (playtimeInterval) {
+        clearInterval(playtimeInterval);
+        playtimeInterval = null;
+      }
+    }
+
+    function updateLastPlayedDisplay() {
+      const el = document.getElementById('last-played-display');
+      if (!el) return;
+      try {
+        const last = localStorage.getItem('cyberdex_lastPlayed');
+        if (!last) { el.textContent = 'Never'; return; }
+        const diff = Date.now() - new Date(last).getTime();
+        const mins = Math.floor(diff / 60000);
+        if (mins < 1) el.textContent = 'Just now';
+        else if (mins < 60) el.textContent = mins + 'm ago';
+        else if (mins < 1440) el.textContent = Math.floor(mins / 60) + 'h ago';
+        else el.textContent = Math.floor(mins / 1440) + 'd ago';
+      } catch (e) { el.textContent = 'Unknown'; }
+    }
+
+    updatePlaytimeDisplay();
+    updateLastPlayedDisplay();
+
+    // =============================================
+    //  SETTINGS SYSTEM
+    // =============================================
 
     (function loadSettings() {
       const crt = loadSetting('crt', false);
