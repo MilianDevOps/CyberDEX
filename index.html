@@ -285,49 +285,58 @@
           <!-- Screenshots Tab -->
           <div class="tab-content" id="tab-screenshots">
             <div class="screenshots-grid">
-              <div class="screenshot-card">
-                <div class="screenshot-placeholder">
+              <div class="screenshot-card" onclick="openLightbox(0)">
+                <div class="screenshot-placeholder" style="background: linear-gradient(135deg, #0a1628 0%, #00f0ff10 50%, #1a2e3e 100%);">
                   <div style="font-size: 2rem; margin-bottom: 8px;">&#127747;</div>
                   Neon Corridor
                 </div>
                 <div class="screenshot-label">Environment</div>
               </div>
-              <div class="screenshot-card">
-                <div class="screenshot-placeholder">
+              <div class="screenshot-card" onclick="openLightbox(1)">
+                <div class="screenshot-placeholder" style="background: linear-gradient(135deg, #1a0a28 0%, #ff00aa10 50%, #0a1628 100%);">
                   <div style="font-size: 2rem; margin-bottom: 8px;">&#128190;</div>
                   Floppy Disk Terminal
                 </div>
                 <div class="screenshot-label">Gameplay</div>
               </div>
-              <div class="screenshot-card">
-                <div class="screenshot-placeholder">
+              <div class="screenshot-card" onclick="openLightbox(2)">
+                <div class="screenshot-placeholder" style="background: linear-gradient(135deg, #0a2818 0%, #00ff8810 50%, #1a2e0a 100%);">
                   <div style="font-size: 2rem; margin-bottom: 8px;">&#127912;</div>
                   Street Art District
                 </div>
                 <div class="screenshot-label">Exploration</div>
               </div>
-              <div class="screenshot-card">
-                <div class="screenshot-placeholder">
+              <div class="screenshot-card" onclick="openLightbox(3)">
+                <div class="screenshot-placeholder" style="background: linear-gradient(135deg, #28180a 0%, #ffd70010 50%, #1a1a0a 100%);">
                   <div style="font-size: 2rem; margin-bottom: 8px;">&#128161;</div>
                   The Grid Core
                 </div>
                 <div class="screenshot-label">Discovery</div>
               </div>
-              <div class="screenshot-card">
-                <div class="screenshot-placeholder">
+              <div class="screenshot-card" onclick="openLightbox(4)">
+                <div class="screenshot-placeholder" style="background: linear-gradient(135deg, #1a0a1a 0%, #9b59b610 50%, #0a0a28 100%);">
                   <div style="font-size: 2rem; margin-bottom: 8px;">&#127763;</div>
                   Night Market
                 </div>
                 <div class="screenshot-label">World</div>
               </div>
-              <div class="screenshot-card">
-                <div class="screenshot-placeholder">
+              <div class="screenshot-card" onclick="openLightbox(5)">
+                <div class="screenshot-placeholder" style="background: linear-gradient(135deg, #0a1a28 0%, #00f0ff08 50%, #0a0a1a 100%);">
                   <div style="font-size: 2rem; margin-bottom: 8px;">&#128187;</div>
                   Hack Interface
                 </div>
                 <div class="screenshot-label">UI</div>
               </div>
             </div>
+          </div>
+
+          <!-- Lightbox -->
+          <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+            <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+            <button class="lightbox-nav lightbox-prev" onclick="lightboxNav(-1, event)">&#8249;</button>
+            <div class="lightbox-content" id="lightbox-content"></div>
+            <button class="lightbox-nav lightbox-next" onclick="lightboxNav(1, event)">&#8250;</button>
+            <div class="lightbox-counter" id="lightbox-counter">1 / 6</div>
           </div>
 
           <!-- Achievements Tab -->
@@ -2256,6 +2265,56 @@
         }, 500 + Math.random() * 1000);
       }
     }
+
+    // =============================================
+    //  LIGHTBOX
+    // =============================================
+
+    const lightboxData = [
+      { icon: '&#127747;', title: 'Neon Corridor', desc: 'Deep in the underground, cyan-lit corridors stretch into the distance. Every surface hums with data.', bg: 'linear-gradient(135deg, #0a1628 0%, #00303a 50%, #1a2e3e 100%)' },
+      { icon: '&#128190;', title: 'Floppy Disk Terminal', desc: 'An ancient terminal awaits your input. Insert the disk and decrypt its secrets.', bg: 'linear-gradient(135deg, #1a0a28 0%, #3a0028 50%, #0a1628 100%)' },
+      { icon: '&#127912;', title: 'Street Art District', desc: 'Cryptic graffiti covers every wall. Previous data runners left these messages as breadcrumbs.', bg: 'linear-gradient(135deg, #0a2818 0%, #003820 50%, #1a2e0a 100%)' },
+      { icon: '&#128161;', title: 'The Grid Core', desc: 'The pulsing heart of the network. Raw energy flows through conduits of pure light.', bg: 'linear-gradient(135deg, #28180a 0%, #3a2800 50%, #1a1a0a 100%)' },
+      { icon: '&#127763;', title: 'Night Market', desc: 'Underground bazaar where runners trade data, currency, and whispered coordinates.', bg: 'linear-gradient(135deg, #1a0a1a 0%, #2a1040 50%, #0a0a28 100%)' },
+      { icon: '&#128187;', title: 'Hack Interface', desc: 'The hacking overlay. Break through encryption layers to access restricted systems.', bg: 'linear-gradient(135deg, #0a1a28 0%, #001a30 50%, #0a0a1a 100%)' },
+    ];
+
+    let lightboxIndex = 0;
+
+    function openLightbox(idx) {
+      lightboxIndex = idx;
+      renderLightbox();
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox(e) {
+      if (e && e.target !== document.getElementById('lightbox') && !e.target.classList.contains('lightbox-close')) return;
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    function lightboxNav(dir, e) {
+      if (e) e.stopPropagation();
+      lightboxIndex = (lightboxIndex + dir + lightboxData.length) % lightboxData.length;
+      renderLightbox();
+    }
+
+    function renderLightbox() {
+      const d = lightboxData[lightboxIndex];
+      document.getElementById('lightbox-content').innerHTML =
+        '<div class="lightbox-image" style="background: ' + d.bg + ';">' +
+          '<div style="font-size: 4rem; margin-bottom: 16px;">' + d.icon + '</div>' +
+          '<div class="lightbox-title">' + d.title + '</div>' +
+          '<div class="lightbox-desc">' + d.desc + '</div>' +
+        '</div>';
+      document.getElementById('lightbox-counter').textContent = (lightboxIndex + 1) + ' / ' + lightboxData.length;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'ArrowLeft') lightboxNav(-1);
+      if (e.key === 'ArrowRight') lightboxNav(1);
+      if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+    });
 
     // =============================================
     //  WORKSHOP
