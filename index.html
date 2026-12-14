@@ -24,8 +24,8 @@
       <nav class="topbar-nav">
         <a class="active" onclick="showView('library')">Library</a>
         <a onclick="showView('store')">Store</a>
-        <a onclick="showView('library')">Community</a>
-        <a onclick="showView('library')">News</a>
+        <a onclick="showView('community')">Community</a>
+        <a onclick="showView('news')">News</a>
         <a onclick="showView('settings')">Settings</a>
       </nav>
       <div class="topbar-actions">
@@ -611,6 +611,167 @@
         </div>
       </div>
 
+      <!-- ============ COMMUNITY VIEW ============ -->
+      <div id="community-view" class="community-view" style="display: none;">
+        <div style="padding: 24px;">
+          <h2 style="font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--steam-text-bright); margin-bottom: 20px; letter-spacing: 0.05em;">Community Hub</h2>
+
+          <div class="community-stats">
+            <div class="comm-stat-card">
+              <div class="comm-stat-number">1,247</div>
+              <div class="comm-stat-label">Players Online</div>
+            </div>
+            <div class="comm-stat-card">
+              <div class="comm-stat-number">89</div>
+              <div class="comm-stat-label">In Game</div>
+            </div>
+            <div class="comm-stat-card">
+              <div class="comm-stat-number">342</div>
+              <div class="comm-stat-label">Forum Posts Today</div>
+            </div>
+            <div class="comm-stat-card">
+              <div class="comm-stat-number">24</div>
+              <div class="comm-stat-label">Screenshots Shared</div>
+            </div>
+          </div>
+
+          <h3 style="font-size: 0.85rem; font-weight: 700; color: var(--steam-text-bright); margin: 24px 0 14px;">Recent Discussions</h3>
+          <div class="discussion-list">
+            <div class="discussion-item">
+              <div class="discussion-avatar" style="background: var(--neon-cyan);">N</div>
+              <div class="discussion-body">
+                <div class="discussion-title">Has anyone found all 12 floppy disks?</div>
+                <div class="discussion-meta">NeonRunner_42 &middot; 2h ago &middot; 23 replies</div>
+              </div>
+              <div class="discussion-tag hot">Hot</div>
+            </div>
+            <div class="discussion-item">
+              <div class="discussion-avatar" style="background: var(--neon-magenta);">R</div>
+              <div class="discussion-body">
+                <div class="discussion-title">The Age of Rust tribute room is incredible</div>
+                <div class="discussion-meta">RustWalker &middot; 5h ago &middot; 47 replies</div>
+              </div>
+              <div class="discussion-tag hot">Hot</div>
+            </div>
+            <div class="discussion-item">
+              <div class="discussion-avatar" style="background: #ffd700;">C</div>
+              <div class="discussion-body">
+                <div class="discussion-title">Best strategy for accumulating CANTO currency?</div>
+                <div class="discussion-meta">CantoMaxi &middot; 8h ago &middot; 15 replies</div>
+              </div>
+              <div class="discussion-tag">Discussion</div>
+            </div>
+            <div class="discussion-item">
+              <div class="discussion-avatar" style="background: var(--steam-green-bright);">G</div>
+              <div class="discussion-body">
+                <div class="discussion-title">Bug: graffiti clipping through walls in Sector 7</div>
+                <div class="discussion-meta">GridPhantom &middot; 12h ago &middot; 8 replies</div>
+              </div>
+              <div class="discussion-tag bug">Bug Report</div>
+            </div>
+            <div class="discussion-item">
+              <div class="discussion-avatar" style="background: #9b59b6;">M</div>
+              <div class="discussion-body">
+                <div class="discussion-title">[Guide] Complete walkthrough for new players</div>
+                <div class="discussion-meta">MiladyGamer &middot; 1d ago &middot; 112 replies</div>
+              </div>
+              <div class="discussion-tag guide">Guide</div>
+            </div>
+            <div class="discussion-item">
+              <div class="discussion-avatar" style="background: #e67e22;">D</div>
+              <div class="discussion-body">
+                <div class="discussion-title">Anyone else getting the "ghost corridor" glitch?</div>
+                <div class="discussion-meta">DataMiner_X &middot; 1d ago &middot; 31 replies</div>
+              </div>
+              <div class="discussion-tag">Discussion</div>
+            </div>
+          </div>
+
+          <h3 style="font-size: 0.85rem; font-weight: 700; color: var(--steam-text-bright); margin: 24px 0 14px;">Shared Screenshots</h3>
+          <div class="community-screenshots">
+            <div class="comm-screenshot"><div class="screenshot-placeholder" style="height:100%;margin:0;font-size:0.7rem;">&#127747; Neon Alley at Night<br><span style="color:var(--steam-text-dim);font-size:0.6rem;">by NeonRunner_42</span></div></div>
+            <div class="comm-screenshot"><div class="screenshot-placeholder" style="height:100%;margin:0;font-size:0.7rem;">&#128190; Terminal Room<br><span style="color:var(--steam-text-dim);font-size:0.6rem;">by RustWalker</span></div></div>
+            <div class="comm-screenshot"><div class="screenshot-placeholder" style="height:100%;margin:0;font-size:0.7rem;">&#127912; Graffiti Wall<br><span style="color:var(--steam-text-dim);font-size:0.6rem;">by GridPhantom</span></div></div>
+            <div class="comm-screenshot"><div class="screenshot-placeholder" style="height:100%;margin:0;font-size:0.7rem;">&#128161; The Core<br><span style="color:var(--steam-text-dim);font-size:0.6rem;">by CantoMaxi</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ NEWS VIEW ============ -->
+      <div id="news-view" class="news-view" style="display: none;">
+        <div style="padding: 24px;">
+          <h2 style="font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--steam-text-bright); margin-bottom: 20px; letter-spacing: 0.05em;">News &amp; Updates</h2>
+
+          <div class="news-featured-card">
+            <div class="news-featured-badge">LATEST</div>
+            <div class="news-featured-date">December 14, 2026</div>
+            <h3 class="news-featured-title">CyberDEX Store Now Live</h3>
+            <p class="news-featured-body">Browse and install games from the new in-launcher store. The CyberDEX ecosystem is expanding with new titles from indie developers building on Canto. Check out the Store tab to see what's available.</p>
+            <div class="hero-tags" style="margin-top: 12px;">
+              <span class="hero-tag">Feature</span>
+              <span class="hero-tag">Store</span>
+            </div>
+          </div>
+
+          <div class="news-timeline">
+            <div class="news-timeline-item">
+              <div class="news-timeline-dot"></div>
+              <div class="news-timeline-content">
+                <div class="news-timeline-date">December 14, 2026</div>
+                <div class="news-timeline-title">Achievement System &amp; Toast Notifications</div>
+                <div class="news-timeline-body">Get real-time notifications when you unlock achievements, complete downloads, or receive updates. The new toast system keeps you informed without interrupting gameplay.</div>
+                <span class="news-tag" style="margin-top: 6px; display: inline-block;">Feature</span>
+              </div>
+            </div>
+            <div class="news-timeline-item">
+              <div class="news-timeline-dot"></div>
+              <div class="news-timeline-content">
+                <div class="news-timeline-date">December 14, 2026</div>
+                <div class="news-timeline-title">Playtime Tracking</div>
+                <div class="news-timeline-body">Your total playtime is now tracked automatically and displayed in the game details panel. See how deep you've gone into the neon underground.</div>
+                <span class="news-tag" style="margin-top: 6px; display: inline-block;">Feature</span>
+              </div>
+            </div>
+            <div class="news-timeline-item">
+              <div class="news-timeline-dot"></div>
+              <div class="news-timeline-content">
+                <div class="news-timeline-date">February 4, 2023</div>
+                <div class="news-timeline-title">Graffiti System Overhaul</div>
+                <div class="news-timeline-body">Adjusted graffiti placement across all environments. Removed some floor graffiti for visual clarity. New wall art pieces added to corridor sections.</div>
+                <span class="news-tag" style="margin-top: 6px; display: inline-block;">Update</span>
+              </div>
+            </div>
+            <div class="news-timeline-item">
+              <div class="news-timeline-dot"></div>
+              <div class="news-timeline-content">
+                <div class="news-timeline-date">February 3, 2023</div>
+                <div class="news-timeline-title">Audio Fix &amp; Polish</div>
+                <div class="news-timeline-body">Fixed a bug where background audio would not play on initial load. Ambient soundscape now properly initializes on game start.</div>
+                <span class="news-tag" style="margin-top: 6px; display: inline-block;">Bug Fix</span>
+              </div>
+            </div>
+            <div class="news-timeline-item">
+              <div class="news-timeline-dot"></div>
+              <div class="news-timeline-content">
+                <div class="news-timeline-date">February 2, 2023</div>
+                <div class="news-timeline-title">Floppy Disk Interactions V2</div>
+                <div class="news-timeline-body">Major expansion of floppy disk mechanics. New interaction types, improved collision detection, and enhanced pickup feedback.</div>
+                <span class="news-tag" style="margin-top: 6px; display: inline-block;">Feature</span>
+              </div>
+            </div>
+            <div class="news-timeline-item">
+              <div class="news-timeline-dot"></div>
+              <div class="news-timeline-content">
+                <div class="news-timeline-date">January 31, 2023</div>
+                <div class="news-timeline-title">CyberDEX Initial Build</div>
+                <div class="news-timeline-body">First WebGL build of CyberDEX deployed. Core movement, environment, and interaction systems online. Welcome to the grid.</div>
+                <span class="news-tag" style="margin-top: 6px; display: inline-block;">Release</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- ============ DOWNLOAD OVERLAY ============ -->
       <div id="download-overlay">
         <div class="download-box">
@@ -972,8 +1133,12 @@
 
     // --- View Switching ---
     function showView(view) {
-      const settingsView = document.getElementById('settings-view');
-      const storeView = document.getElementById('store-view');
+      const views = {
+        settings: document.getElementById('settings-view'),
+        store: document.getElementById('store-view'),
+        community: document.getElementById('community-view'),
+        news: document.getElementById('news-view'),
+      };
       const libraryContent = document.querySelector('.hero-banner');
       const contentGrid = document.querySelector('.content-grid');
 
@@ -982,16 +1147,15 @@
 
       document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
 
-      settingsView.style.display = 'none';
-      storeView.style.display = 'none';
+      Object.values(views).forEach(v => { if (v) v.style.display = 'none'; });
       if (libraryContent) libraryContent.style.display = 'none';
       if (contentGrid) contentGrid.style.display = 'none';
 
-      if (view === 'settings') {
-        settingsView.style.display = 'block';
-        document.querySelector('.sidebar-item[onclick*="settings"]').classList.add('active');
-      } else if (view === 'store') {
-        storeView.style.display = 'block';
+      if (views[view]) {
+        views[view].style.display = 'block';
+        if (view === 'settings') {
+          document.querySelector('.sidebar-item[onclick*="settings"]').classList.add('active');
+        }
       } else {
         if (libraryContent) libraryContent.style.display = '';
         if (contentGrid) contentGrid.style.display = '';
