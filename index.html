@@ -16,6 +16,15 @@
   </head>
   <body>
 
+    <!-- ============ SPLASH SCREEN ============ -->
+    <div id="splash-screen" class="splash-screen">
+      <div class="splash-logo">
+        <span class="splash-cyber">CYBER</span><span class="splash-dex">DEX</span>
+      </div>
+      <div class="splash-tagline">Entering the neon underground...</div>
+      <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+    </div>
+
     <!-- ============ TOP BAR ============ -->
     <div class="launcher-topbar">
       <div class="topbar-brand">
@@ -852,6 +861,38 @@
       <!-- ============ TOAST NOTIFICATIONS ============ -->
       <div id="toast-container"></div>
 
+      <!-- ============ KEYBOARD SHORTCUTS MODAL ============ -->
+      <div id="shortcuts-modal" class="shortcuts-modal">
+        <div class="shortcuts-box">
+          <div class="shortcuts-header">
+            <h3 style="font-family: 'Orbitron', sans-serif; font-size: 0.9rem; font-weight: 800; color: var(--neon-cyan); letter-spacing: 0.08em;">Keyboard Shortcuts</h3>
+            <button class="shortcuts-close" onclick="toggleShortcutsModal()">&times;</button>
+          </div>
+          <div class="shortcuts-grid">
+            <div class="shortcut-row"><kbd>?</kbd><span>Show this help</span></div>
+            <div class="shortcut-row"><kbd>Esc</kbd><span>Exit game / Close modal</span></div>
+            <div class="shortcut-row"><kbd>F11</kbd><span>Toggle fullscreen</span></div>
+            <div class="shortcut-row"><kbd>1</kbd><span>Go to Library</span></div>
+            <div class="shortcut-row"><kbd>2</kbd><span>Go to Store</span></div>
+            <div class="shortcut-row"><kbd>3</kbd><span>Go to Community</span></div>
+            <div class="shortcut-row"><kbd>4</kbd><span>Go to News</span></div>
+            <div class="shortcut-row"><kbd>5</kbd><span>Go to Settings</span></div>
+            <div class="shortcut-row"><kbd>P</kbd><span>Play / Resume game</span></div>
+          </div>
+          <div style="font-size: 0.6rem; color: var(--steam-text-dim); text-align: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.05);">Press <kbd style="display:inline-block;padding:1px 6px;font-size:0.6rem;background:rgba(0,240,255,0.06);border:1px solid rgba(0,240,255,0.15);border-radius:2px;color:var(--neon-cyan);font-family:'Share Tech Mono',monospace;">?</kbd> anytime to toggle</div>
+        </div>
+      </div>
+
+      <!-- ============ MINI-PLAYER WIDGET ============ -->
+      <div id="mini-player" class="mini-player">
+        <div class="mini-player-pulse"></div>
+        <div class="mini-player-info">
+          <div class="mini-player-title">CyberDEX</div>
+          <div class="mini-player-status">Running in background</div>
+        </div>
+        <button class="mini-player-btn" onclick="launchGame()">Resume</button>
+      </div>
+
       <!-- ============ SETTINGS VIEW ============ -->
       <div id="settings-view" class="settings-view" style="display: none;">
         <div class="settings-layout">
@@ -1272,6 +1313,7 @@
         gameView.classList.add('active');
         canvas.focus();
         startPlaytimeTracker();
+        hideMiniPlayer();
         return;
       }
 
@@ -1323,6 +1365,7 @@
           canvas.focus();
           startFPSCounter();
           startPlaytimeTracker();
+          hideMiniPlayer();
           showToast('info', 'CyberDEX Launched', 'Welcome to the neon underground.');
         }).catch((message) => {
           unityShowBanner(message, 'error');
@@ -1345,6 +1388,7 @@
       updateLastPlayedDisplay();
       resetPlayButton();
       btnPlay.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Resume';
+      showMiniPlayer();
     }
 
     // --- FPS Counter ---
@@ -1446,14 +1490,49 @@
     });
 
     // --- Keyboard Shortcuts ---
+    let shortcutsOpen = false;
+    function toggleShortcutsModal() {
+      shortcutsOpen = !shortcutsOpen;
+      document.getElementById('shortcuts-modal').classList.toggle('open', shortcutsOpen);
+    }
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && gameView.classList.contains('active')) {
-        exitGame();
+      if (e.key === 'Escape') {
+        if (shortcutsOpen) { toggleShortcutsModal(); return; }
+        if (gameView.classList.contains('active')) { exitGame(); return; }
       }
+      if (gameView.classList.contains('active')) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+      if (e.key === '?') toggleShortcutsModal();
+      if (e.key === '1') showView('library');
+      if (e.key === '2') showView('store');
+      if (e.key === '3') showView('community');
+      if (e.key === '4') showView('news');
+      if (e.key === '5') showView('settings');
+      if (e.key === 'p' || e.key === 'P') launchGame();
     });
 
     // --- Prevent context menu in game ---
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    // --- Splash Screen ---
+    setTimeout(() => {
+      const splash = document.getElementById('splash-screen');
+      if (splash) {
+        splash.classList.add('fade-out');
+        splash.addEventListener('animationend', () => splash.remove());
+      }
+    }, 2200);
+
+    // --- Mini-Player ---
+    const miniPlayer = document.getElementById('mini-player');
+
+    function showMiniPlayer() {
+      if (gameLoaded) miniPlayer.classList.add('visible');
+    }
+    function hideMiniPlayer() {
+      miniPlayer.classList.remove('visible');
+    }
 
     // --- Service Worker ---
     window.addEventListener('load', () => {
